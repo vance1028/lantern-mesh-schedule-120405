@@ -1,0 +1,109 @@
+{
+  "nodes": {
+    "gateway": {
+      "slots": 8
+    },
+    "rA": {
+      "slots": 2
+    },
+    "rB": {
+      "slots": 3
+    },
+    "a1": {
+      "slots": 2
+    },
+    "a2": {
+      "slots": 2
+    },
+    "b1": {
+      "slots": 3
+    }
+  },
+  "edges": [
+    {
+      "from": "gateway",
+      "to": "rA",
+      "bytesPerSec": 262,
+      "windowMs": [
+        0,
+        45000
+      ]
+    },
+    {
+      "from": "gateway",
+      "to": "rB",
+      "bytesPerSec": 498,
+      "windowMs": [
+        0,
+        57000
+      ]
+    },
+    {
+      "from": "rA",
+      "to": "a1",
+      "bytesPerSec": 151,
+      "windowMs": [
+        3000,
+        54000
+      ]
+    },
+    {
+      "from": "rA",
+      "to": "a2",
+      "bytesPerSec": 167,
+      "windowMs": [
+        3000,
+        54000
+      ]
+    },
+    {
+      "from": "rB",
+      "to": "a2",
+      "bytesPerSec": 190,
+      "windowMs": [
+        28000,
+        56000
+      ]
+    },
+    {
+      "from": "rB",
+      "to": "b1",
+      "bytesPerSec": 198,
+      "windowMs": [
+        1000,
+        62000
+      ]
+    }
+  ],
+  "sections": {
+    "east": [
+      "a1",
+      "a2"
+    ],
+    "west": [
+      "b1"
+    ]
+  },
+  "syncToleranceMs": 140,
+  "packages": {
+    "guide-1": {
+      "intro": 980,
+      "path": 1240
+    },
+    "night-2": {
+      "intro": 1740,
+      "path": 1990
+    },
+    "night-3": {
+      "intro": 2300,
+      "path": 2410
+    }
+  },
+  "reserveBatteryPercent": 12,
+  "types": [
+    "store",
+    "service",
+    "play",
+    "edge"
+  ]
+}

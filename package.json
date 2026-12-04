@@ -1,0 +1,12 @@
+{
+  "name": "lantern-mesh-schedule",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "^22.14.0 || ^24.0.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "feed": "node tools/device-feed.mjs"
+  }
+}

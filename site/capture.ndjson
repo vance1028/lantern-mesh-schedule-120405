@@ -1,0 +1,12 @@
+{"arrival":1,"device":"a1","kind":"store","data":{"node":"a1","boot":4,"slot":1,"program":"guide-1","parts":["intro","path"],"storedMs":0,"persistent":true}}
+{"arrival":2,"device":"a2","kind":"store","data":{"node":"a2","boot":3,"slot":1,"program":"guide-1","parts":["intro","path"],"storedMs":0,"persistent":true}}
+{"arrival":3,"device":"a1","kind":"play","data":{"node":"a1","boot":4,"program":"guide-1","sinceMs":0}}
+{"arrival":4,"device":"a2","kind":"play","data":{"node":"a2","boot":3,"program":"guide-1","sinceMs":0}}
+{"arrival":5,"device":"rA","kind":"service","data":{"node":"rA","battery":13,"awakeThroughMs":27000,"syncErrorMs":100}}
+{"arrival":6,"device":"b1","kind":"service","data":{"node":"b1","battery":75,"awakeThroughMs":62000,"syncErrorMs":25}}
+{"arrival":7,"device":"a2","kind":"store","data":{"node":"a2","boot":3,"slot":2,"program":"night-2","parts":["intro"],"storedMs":12000,"persistent":false}}
+{"arrival":8,"device":"rA","kind":"edge","data":{"from":"rA","to":"a2","usable":false,"atMs":24000}}
+{"arrival":9,"device":"rB","kind":"edge","data":{"from":"rB","to":"a2","usable":true,"atMs":28000}}
+{"arrival":10,"device":"a2","kind":"service","data":{"node":"a2","boot":4,"battery":64,"awakeThroughMs":59000,"syncErrorMs":75}}
+{"arrival":11,"device":"a2","kind":"store","data":{"node":"a2","boot":3,"slot":2,"program":"night-2","parts":["intro","path"],"storedMs":23200,"persistent":false}}
+{"arrival":12,"device":"a2","kind":"play","data":{"node":"a2","boot":4,"program":"guide-1","sinceMs":28900}}
