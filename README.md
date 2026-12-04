@@ -19,8 +19,9 @@
 
 信号包的 `device` 表示发报来源，`kind` 表示消息类别，`data` 是内容。记录中的 `arrival` 是接线台登记的到达序号。各数据时段使用从现场时基起算的毫秒，时段前闭后开。设备周期、版本和测量范围依消息内容解释。
 
-- `store`。node、boot、slot、program、parts、storedMs 和 persistent。只有 persistent 表示电源故障后仍可查询的写入。
+- `store`。node、boot、slot、program、parts、storedMs 和 persistent，parts 指完整片段。offset 灯可报 offset 表明该片段连续收到的字节端点，ranges 灯可报 ranges 表明收到的字节范围和完整片段的 digest。范围以前闭后开表示。只有 persistent 表示电源故障后仍可查询的写入。节目修订取资料目录中的片段长度及 SHA-256 确定内容是否相同。
 - `service`。node、battery、awakeThroughMs 和 syncErrorMs，用于判断下一段能否收包与同步。
 - `play`。node、boot、program 和 sinceMs，描述灯端正在播出的版本和命令生效时间。
 - `cue`。node、boot、program、scheduledMs 和 status。armed 表示设备承诺执行且占用存位，cancelled 或 ended 表示此次命令结束。旧启动周期的取消不能解锁新命令。
-- `edge`。from、to、usable 和 atMs 是中继临时换路的线路状态。
+- `edge`。from、to、usable 和 atMs 是中继临时换路的线路状态。配置中列在同一个发射机上的链路不能同时发送。
+- `sync`。node、boot、localMs、siteMs 和 toleranceMs 观测点用于换算节目生效时刻，随启动周期隔离。

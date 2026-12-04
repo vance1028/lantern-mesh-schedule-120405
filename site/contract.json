@@ -10,13 +10,16 @@
       "slots": 3
     },
     "a1": {
-      "slots": 2
+      "slots": 3,
+      "format": "offset"
     },
     "a2": {
-      "slots": 2
+      "slots": 2,
+      "format": "ranges"
     },
     "b1": {
-      "slots": 3
+      "slots": 3,
+      "format": "ranges"
     }
   },
   "edges": [
@@ -85,6 +88,17 @@
     ]
   },
   "syncToleranceMs": 140,
+  "sharedTransmitters": [
+    [
+      "rB→a2",
+      "rB→b1"
+    ]
+  ],
+  "clockDriftPpm": {
+    "a1": 50,
+    "a2": 22,
+    "b1": 22
+  },
   "packages": {
     "guide-1": {
       "intro": 980,
@@ -105,6 +119,7 @@
     "service",
     "play",
     "cue",
-    "edge"
+    "edge",
+    "sync"
   ]
 }
