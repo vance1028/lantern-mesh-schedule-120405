@@ -1,6 +1,6 @@
 # 电池灯组的节目传送与分段开播
 
-水岸灯组通过分段中继接收小体积节目。低电节点会提前结束其可联系时段。 `site/contract.json` 为场地和设备资料，`site/capture.ndjson` 是现场接线台的合成录入记录。资料中的名称、测量值和设备标识均为合成内容。
+水岸灯组通过分段中继接收小体积节目。低电节点会提前结束其可联系时段。 `site/contract.json` 为场地和设备资料，`site/capture.ndjson` 是现场接线台的合成录入记录。`site/desk-requests.json` 收录现场人员的来件，供选择相同场地的办理对象。各节目子目录中的二进制文件是相应大小的合成片段，可直接作为接线台传送内容。资料中的名称、测量值和设备标识均为合成内容。
 
 ## 接线台
 
@@ -22,4 +22,5 @@
 - `store`。node、boot、slot、program、parts、storedMs 和 persistent。只有 persistent 表示电源故障后仍可查询的写入。
 - `service`。node、battery、awakeThroughMs 和 syncErrorMs，用于判断下一段能否收包与同步。
 - `play`。node、boot、program 和 sinceMs，描述灯端正在播出的版本和命令生效时间。
+- `cue`。node、boot、program、scheduledMs 和 status。armed 表示设备承诺执行且占用存位，cancelled 或 ended 表示此次命令结束。旧启动周期的取消不能解锁新命令。
 - `edge`。from、to、usable 和 atMs 是中继临时换路的线路状态。

@@ -1,0 +1,39 @@
+[
+  {
+    "atMs": 21200,
+    "program": "night-2",
+    "allowedSections": [
+      [
+        "east",
+        "west"
+      ],
+      [
+        "west"
+      ]
+    ],
+    "earliestMs": 55100,
+    "latestMs": 58100,
+    "lengthMs": 7600
+  },
+  {
+    "atMs": 21300,
+    "program": "night-3",
+    "allowedSections": [
+      [
+        "east"
+      ]
+    ],
+    "earliestMs": 56600,
+    "latestMs": 59600,
+    "lengthMs": 12100
+  },
+  {
+    "atMs": 40100,
+    "program": "night-2",
+    "proposedRoute": [
+      "gateway",
+      "rB",
+      "a2"
+    ]
+  }
+]
