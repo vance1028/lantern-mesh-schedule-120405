@@ -1,0 +1,12 @@
+{
+  "siteDir": "site",
+  "http": { "host": "127.0.0.1", "port": 8787 },
+  "feed": { "host": "127.0.0.1", "port": 9870 },
+  "relay": { "host": "127.0.0.1", "port": 9104 },
+  "lamps": {
+    "a1": { "kind": "offset", "host": "127.0.0.1", "port": 9101 },
+    "a2": { "kind": "ranges", "host": "127.0.0.1", "port": 9102 },
+    "b1": { "kind": "ranges", "host": "127.0.0.1", "port": 9103 }
+  },
+  "loadRequests": true
+}

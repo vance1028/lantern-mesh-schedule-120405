@@ -7,6 +7,10 @@
   },
   "scripts": {
     "test": "node --test",
-    "feed": "node tools/device-feed.mjs"
+    "start": "node tools/desk.mjs serve",
+    "feed": "node tools/device-feed.mjs",
+    "benches": "node tools/bench-all.mjs",
+    "desk": "node tools/desk.mjs",
+    "night": "node tools/desk.mjs night --verbose --json"
   }
 }

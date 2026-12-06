@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灯会水岸 · 节目下发运行台</title>
+<style>
+  :root { --bg:#0e1420; --panel:#161f30; --ink:#e8edf7; --muted:#93a1bd; --line:#28344f;
+          --ok:#3ddc97; --warn:#ffc857; --bad:#ff6b6b; --accent:#6ea8fe; --chip:#1f2c45; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.55 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:14px 22px; background:linear-gradient(90deg,#13203a,#161f30); border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0; letter-spacing:1px; }
+  .clock { font-variant-numeric:tabular-nums; background:var(--chip); border:1px solid var(--line); border-radius:8px; padding:4px 12px; font-size:16px; }
+  .pill { border-radius:999px; padding:2px 10px; font-size:12px; border:1px solid var(--line); color:var(--muted); }
+  .pill.on { color:var(--ok); border-color:#2c6b52; } .pill.off { color:var(--bad); border-color:#6b2c2c; }
+  main { padding:18px 22px 60px; max-width:1280px; margin:0 auto; display:grid; gap:16px; }
+  section.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  h2 { font-size:15px; margin:0 0 10px; display:flex; align-items:center; gap:8px; }
+  h2 .tag { font-size:11px; color:var(--muted); font-weight:400; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; white-space:nowrap; }
+  code { background:#0c1322; padding:1px 6px; border-radius:5px; font-size:12px; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; white-space:nowrap; }
+  .b-ok { background:rgba(61,220,151,.14); color:var(--ok); }
+  .b-warn { background:rgba(255,200,87,.14); color:var(--warn); }
+  .b-bad { background:rgba(255,107,107,.16); color:var(--bad); }
+  .b-info { background:rgba(110,168,254,.14); color:var(--accent); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:980px){ .grid2{grid-template-columns:1fr;} }
+  .muted { color:var(--muted); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  button { background:var(--accent); color:#08101f; border:0; border-radius:8px; padding:7px 14px; font-weight:600; cursor:pointer; }
+  button.ghost { background:var(--chip); color:var(--ink); border:1px solid var(--line); }
+  input,textarea,select { background:#0c1322; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font:inherit; }
+  textarea { width:100%; min-height:64px; font-family:ui-monospace,monospace; font-size:12px; }
+  details { margin-top:8px; } summary { cursor:pointer; color:var(--accent); font-size:12px; }
+  .scroll { max-height:340px; overflow:auto; }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+  .ok-text{color:var(--ok)} .warn-text{color:var(--warn)} .bad-text{color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏮 灯会水岸 · 节目下发与运行台</h1>
+  <span class="clock" id="clock">-- ms</span>
+  <span class="pill" id="feed-pill">网关通道…</span>
+  <span class="pill" id="relay-pill">中继…</span>
+  <div style="flex:1"></div>
+  <button class="ghost" id="refresh">刷新</button>
+  <label class="muted">时钟 <input id="clock-input" size="8" placeholder="ms"></label>
+  <button id="clock-set">推进</button>
+  <button class="ghost" id="assess">重新核验灯端</button>
+</header>
+<main>
+  <section class="panel">
+    <h2>今晚发布选项 <span class="tag">来自 /api/plan，按已确认时段与实时证据计算</span></h2>
+    <div id="plan"><span class="muted">加载中…</span></div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>节点片段台账 <span class="tag">node / 存位 / 节目 / 片段状态（按启动周期隔离）</span></h2>
+      <div class="scroll" id="fragments"></div>
+    </section>
+    <section class="panel">
+      <h2>cue 生命周期与实际开播 <span class="tag">armed/cancelled/ended 才释放存位</span></h2>
+      <div class="scroll" id="cues"></div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>中继跳段事实 <span class="tag">accepted → sent / interrupted；sent 不等于灯已存</span></h2>
+      <div class="scroll" id="hops"></div>
+    </section>
+    <section class="panel">
+      <h2>现场资源 <span class="tag">电池可联系时段 · 链路窗口 · 共用发射机 · 存位</span></h2>
+      <div class="scroll" id="resources"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>值班操作 <span class="tag">受理来件 / 下发节目 / 开播 / 取消（经同一服务规则校验）</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="muted">粘贴一条 desk-requests 风格 JSON 来件：</p>
+        <textarea id="request-json" placeholder='{"atMs":40100,"program":"night-2","proposedRoute":["gateway","rB","a2"]}'></textarea>
+        <div class="row" style="margin-top:8px"><button id="request-send">受理来件</button><span id="request-result" class="muted"></span></div>
+      </div>
+      <div>
+        <p class="muted">直接下发（route 用逗号分隔，如 gateway,rB,a2）：</p>
+        <div class="row">
+          <select id="d-program"></select>
+          <select id="d-node"></select>
+          <input id="d-slot" type="number" value="2" style="width:70px" title="存位">
+          <input id="d-route" value="gateway,rB,a2" style="width:200px">
+          <button id="deliver-send">下发并落灯</button>
+        </div>
+        <p class="muted" style="margin-top:10px">开播 cue：</p>
+        <div class="row">
+          <select id="c-node"></select>
+          <select id="c-program"></select>
+          <input id="c-sched" type="number" placeholder="scheduledMs" style="width:120px">
+          <input id="c-end" type="number" placeholder="latestEndMs" style="width:120px">
+          <button id="cue-send">发送开播</button>
+          <button class="ghost" id="cancel-send">取消</button>
+          <span id="action-result" class="muted"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const badge = (text, cls) => `<span class="badge ${cls}">${esc(text)}</span>`;
+async function api(path, opts) {
+  const r = await fetch(path, { headers: {'content-type':'application/json'}, ...opts });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || r.status);
+  return data;
+}
+function partBadge(p) {
+  if (p.ready) return badge('已核验', 'b-ok');
+  if (p.complete) return badge('完整未核验', 'b-warn');
+  if (p.state === 'absent') return badge('缺失', 'b-bad');
+  return badge(p.state || '部分', 'b-warn');
+}
+async function refresh() {
+  try {
+    const [state, plan, health] = await Promise.all([api('/api/state'), api('/api/plan'), api('/api/health')]);
+    $('clock').textContent = `${state.nowMs} ms`;
+    $('feed-pill').textContent = '网关通道 ' + (health.feedConnected ? '已连' : '未连');
+    $('feed-pill').className = 'pill ' + (health.feedConnected ? 'on' : 'off');
+    const relay = state.ledger.relay;
+    $('relay-pill').textContent = `中继 epoch ${relay.epoch} · clock ${relay.now}`;
+    $('relay-pill').className = 'pill on';
+    renderPlan(plan); renderFragments(state); renderCues(state); renderHops(state); renderResources(plan);
+    const progs = state.catalog.programs.map(p => p.id);
+    for (const id of ['d-program','c-program']) if (!$(id).options.length) progs.forEach(p => $(id).add(new Option(p, p)));
+    const nodes = Object.keys(state.contract.nodes);
+    for (const id of ['d-node','c-node']) if (!$(id).options.length) nodes.forEach(n => $(id).add(new Option(n, n)));
+  } catch (e) {
+    $('plan').innerHTML = `<span class="bad-text">加载失败：${esc(e.message)}</span>`;
+  }
+}
+function renderPlan(plan) {
+  let html = '';
+  for (const o of plan.options) {
+    const cls = o.feasible ? 'b-ok' : 'b-bad';
+    html += `<details open><summary>${badge(o.feasible ? '可发布' : '不可行', cls)} <b>${esc(o.requestProgram)}</b> 范围 ${esc(o.scopeLabel)} · 窗口 [${o.window.earliestMs}, ${o.window.latestMs}] · ` +
+            (o.startMs ? `承诺开始 <b>${o.startMs}ms</b>（cue ${o.cueSendMs}ms 前送达）` : `无可行开始：${esc(o.startChoiceReason)}`) +
+            ` · 回退上一轮 ${o.canReturnToPrevious ? badge('可','b-ok') : badge('不可','b-bad')}</summary>`;
+    html += '<table><tr><th>节点</th><th>存位</th><th>启动周期</th><th>片段</th><th>缺失</th><th>路径/排程</th></tr>';
+    for (const r of o.readiness) {
+      const parts = r.parts.map(p => `${esc(p.name)}:${partBadge(p)}`).join(' ');
+      const del = o.deliveries.find(d => d.node === r.node);
+      let route = r.ready ? '已就绪' : (del?.route ? esc(del.route.join('→')) + '，完成 ≤ ' + del.finishMs + 'ms' : '—');
+      html += `<tr><td>${esc(r.node)}</td><td>${r.slot ?? '—'}</td><td>${r.boot ?? '—'}${r.bootMatchesCurrent===false?' <span class="bad-text">(旧周期)</span>':''}</td><td>${parts}</td><td>${esc(r.missingParts.join(',')||'—')}</td><td class="mono">${route}</td></tr>`;
+    }
+    html += '</table>';
+    for (const b of o.blockers) html += `<div class="bad-text">⛔ ${esc(b.code)} @${esc(b.node??'')}：${esc(b.detail)}</div>`;
+    html += '</details>';
+  }
+  for (const rd of plan.routeDecisions ?? []) {
+    html += `<details><summary>${badge(rd.accepted ? '换路可办' : '换路受限', rd.accepted ? 'b-ok' : 'b-warn')} 来件 ${esc(rd.program)} ${esc(rd.proposedRoute.join('→'))} @${rd.requestAtMs}</summary>`;
+    for (const f of rd.findings ?? []) html += `<div>· [${esc(f.code)}] ${esc(f.detail)}</div>`;
+    if (rd.committedStartMs) html += `<div class="ok-text">可承诺发布开始：${rd.committedStartMs}ms；回退上一轮：${rd.canReturnToPrevious ? '可' : '不可'}</div>`;
+    html += '</details>';
+  }
+  for (const c of plan.contention ?? []) {
+    html += `<div class="muted" style="margin-top:6px">竞争分析 ${c.pair.join(' × ')} 共用 ${esc(c.sharedLink)} @${c.atMs}：${esc(c.conclusion)}${c.jointFailures.length ? '；阻塞：' + c.jointFailures.map(f=>esc(f.detail)).join('；') : ''}</div>`;
+  }
+  $('plan').innerHTML = html || '<span class="muted">暂无承诺来件</span>';
+}
+function renderFragments(state) {
+  const tree = state.ledger.fragmentTree;
+  let html = '<table><tr><th>节点</th><th>存位</th><th>节目</th><th>boot</th><th>持久</th><th>片段状态</th></tr>';
+  for (const [node, slots] of Object.entries(tree)) {
+    for (const [slot, programs] of Object.entries(slots)) {
+      for (const [program, e] of Object.entries(programs)) {
+        const parts = Object.entries(e.parts).map(([name,p]) => {
+          let cls = 'b-warn'; let txt = p.state;
+          if (p.state === 'verified') { cls='b-ok'; txt='核验完整'; }
+          if (p.state === 'absent') { cls='b-bad'; txt='已丢失/缺失'; }
+          if (p.ranges) txt += ` ${JSON.stringify(p.ranges)}`;
+          if (p.endpoint != null) txt += ` 端点${p.endpoint}`;
+          return `${esc(name)} ${badge(txt, cls)}`;
+        }).join('<br>');
+        html += `<tr><td><b>${esc(node)}</b></td><td>${slot}</td><td>${esc(program)}</td><td>${e.boot}</td><td>${e.persistent?badge('是','b-ok'):badge('否','b-warn')}</td><td>${parts}</td></tr>`;
+      }
+    }
+  }
+  $('fragments').innerHTML = html + '</table>';
+}
+function renderCues(state) {
+  let html = '<table><tr><th>节点</th><th>节目</th><th>状态</th><th>boot</th><th>计划/最晚</th><th>回报历史</th></tr>';
+  for (const c of state.ledger.cues) {
+    const cls = c.state === 'armed' ? 'b-info' : (c.state === 'ended' ? 'b-ok' : (c.state === 'cancelled' ? 'b-bad' : 'b-warn'));
+    html += `<tr><td>${esc(c.node)}</td><td>${esc(c.program)}</td>${badge(c.state,cls)}<td>${c.boot ?? '—'}</td><td class="mono">${c.scheduledMs ?? '—'} / ${c.latestEndMs ?? '—'}</td><td><details><summary>${c.history.length} 条</summary><div class="mono">${esc(JSON.stringify(c.history.slice(-4)))}</div></details></td></tr>`;
+  }
+  for (const p of state.ledger.plays.slice(-8).reverse()) {
+    html += `<tr><td>${esc(p.node)}</td><td>${esc(p.program)}</td><td colspan="4" class="mono">play boot=${p.boot} sinceMs=${p.sinceMs}（arrival ${p.arrival ?? '—'}）</td></tr>`;
+  }
+  $('cues').innerHTML = html + '</table>';
+}
+function renderHops(state) {
+  const evs = state.ledger.hopEvents.slice(-40).reverse();
+  let html = '<table><tr><th>seq</th><th>突发</th><th>链路</th><th>epoch</th><th>状态</th><th>时刻</th><th>字节</th></tr>';
+  for (const e of evs) {
+    const cls = e.status === 'sent' ? 'b-ok' : (e.status === 'interrupted' || String(e.status).startsWith('rejected') ? 'b-bad' : 'b-info');
+    html += `<tr><td>${e.seq ?? '—'}</td><td class="mono">${esc(e.id ?? '—')}</td><td>${esc(e.key ?? '')}</td><td>${e.originEpoch ?? '—'}</td><td>${badge(e.status,cls)}</td><td class="mono">${e.time ?? ''}</td><td>${e.bytes ?? ''}</td></tr>`;
+  }
+  $('hops').innerHTML = html + '</table>';
+}
+function renderResources(plan) {
+  const r = plan.resourceSummary;
+  let html = '<table><tr><th>节点</th><th>类型/boot</th><th>存位</th><th>电池/可联系至</th><th>链路</th></tr>';
+  for (const [node, n] of Object.entries(r.nodes)) {
+    const occ = n.occupied.map(o => `${o.slot}:${esc(o.program)}${o.pinned?'🔒':''}${o.persistent?'💾':''}`).join(' ');
+    const svc = n.service ? `${n.service.battery ?? '?'}% / ${n.service.awakeThroughMs ?? '?'}ms / sync±${n.service.syncErrorMs ?? '?'}` : '无回报';
+    const edges = n.edges.map(e => `${esc(e.key)}[${e.windowMs[0]},${e.windowMs[1]}]${e.edgeUsable?'':badge('edge断','b-bad')}${e.liveDisabled?badge('台架drop','b-bad'):''}`).join('<br>');
+    html += `<tr><td><b>${esc(node)}</b></td><td>${esc(n.format)}<br>boot ${n.currentBoot ?? '?'}</td><td>${n.slotsTotal} 槽，空 ${n.freeSlots}<br><span class="muted">${occ||'—'}</span></td><td class="mono">${esc(svc)}</td><td class="mono">${edges}</td></tr>`;
+  }
+  $('resources').innerHTML = html + '</table>';
+}
+$('refresh').onclick = refresh;
+$('clock-set').onclick = async () => {
+  const ms = Number($('clock-input').value);
+  if (!Number.isFinite(ms)) return alert('请输入毫秒数');
+  await api('/api/clock', { method:'POST', body: JSON.stringify({ ms }) }); refresh();
+};
+$('assess').onclick = async () => { $('action-result').textContent = '核验中…'; try { await api('/api/assess',{method:'POST'}); $('action-result').textContent='核验完成'; refresh(); } catch(e){ $('action-result').textContent=e.message; } };
+$('request-send').onclick = async () => {
+  try { const row = JSON.parse($('request-json').value); const r = await api('/api/requests',{method:'POST',body:JSON.stringify(row)});
+    $('request-result').textContent = `已受理 ${r.accepted} 条；计划已更新`; refresh(); }
+  catch(e){ $('request-result').textContent = '失败：'+e.message; }
+};
+$('deliver-send').onclick = async () => {
+  $('action-result').textContent = '下发中…';
+  try {
+    const route = $('d-route').value.split(',').map(s=>s.trim()).filter(Boolean);
+    const r = await api('/api/deliver',{method:'POST',body:JSON.stringify({program:$('d-program').value,node:$('d-node').value,slot:Number($('d-slot').value),route})});
+    $('action-result').textContent = `完成：${r.landed.kind} 落灯 ${r.landed.parts?.length ?? ''} 片段`; refresh();
+  } catch(e){ $('action-result').textContent = '失败：'+e.message; }
+};
+$('cue-send').onclick = async () => {
+  try { await api('/api/cue',{method:'POST',body:JSON.stringify({node:$('c-node').value,program:$('c-program').value,scheduledMs:Number($('c-sched').value),latestEndMs:Number($('c-end').value)||null})});
+    $('action-result').textContent='开播指令已发（等待设备 armed 回报）'; refresh(); }
+  catch(e){ $('action-result').textContent='拒绝：'+e.message; }
+};
+$('cancel-send').onclick = async () => {
+  try { await api('/api/cancel',{method:'POST',body:JSON.stringify({node:$('c-node').value,program:$('c-program').value})});
+    $('action-result').textContent='取消指令已发'; refresh(); }
+  catch(e){ $('action-result').textContent='失败：'+e.message; }
+};
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

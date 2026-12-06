@@ -1,0 +1,6216 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "capture 19 条记录全部入台账",
+      "ok": true,
+      "detail": "19 rows"
+    },
+    {
+      "name": "arrival 18 的完整 night-2 回执属于 a2 旧 boot3（陷阱数据保留原样）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "当前 boot 映射为 a2=4（sync/play arrival17/19）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "rA→a2 掉线与 rB→a2 恢复的 edge 状态入台账",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "初始核验无协议错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "真实读回戳破旧回执：a2 当前 boot4 没有 night-2（arrival18 是 boot3 旧周期）",
+      "ok": true,
+      "detail": "boot=4 missing=[\"intro\",\"path\"]"
+    },
+    {
+      "name": "a2 slot1 guide-1 在当前 boot4 经读回核验且持久",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "night-2 选定 west(b1) 范围可在 55200 承诺开播",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "night-3 选定 east(a1+a2)，a2 经 gateway→rB→a2 补传且排程落在窗口内",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "两节目在 rB→a2 的竞争被定量识别（各自可过、合发不可行）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "三灯 guide-1 持久存位构成回退上一轮能力",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "b1 guide-1 旧 cue 结束后不再 pin 存位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "night-3 两跳四突发排程通过台架同款窗口/互斥计算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "时钟推进后 intro 末跳与 path 上游跳取得 sent 事实",
+      "ok": true,
+      "detail": "night-3-intro-h0-gateway-rB,night-3-intro-h1-rB-a2,night-3-path-h0-gateway-rB"
+    },
+    {
+      "name": "night-3 intro 稀疏范围写入 a2 并摘要核验、请求掉电保留（boot4）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "rB→a2 掉线使在途 path 突发取得 interrupted（旧 id 不被当作已发）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复后新编号补传突发被中继受理",
+      "ok": true,
+      "detail": "202 "
+    },
+    {
+      "name": "迁移的 path 字节在链路确认 sent（结束 54985 ≤ 56000 窗口）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "night-3 path 落灯核验，a2 boot4 上 night-3 完整且已请求持久",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "断电后核验无错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "a2 重启后当前周期变为 boot5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "night-3 与 guide-1 因 X-Flush 持久化在断电后仍完整可核验（boot5）",
+      "ok": true,
+      "detail": "n3boot=5 guideBoot=5"
+    },
+    {
+      "name": "中继重启后 epoch=2，旧周期 sent/interrupted 事实仍可查询且 originEpoch=1",
+      "ok": true,
+      "detail": "epoch=2"
+    },
+    {
+      "name": "台账中继周期已切换为 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "40100 的 night-2→a2 提议路由在 rB→a2 剩余窗口不可行（path 结束 59732>56000）",
+      "ok": true,
+      "detail": "rB→a2 需 10474ms（1990B@190B/s），最早 49258 开始将在 59732 结束，超出窗口 56000；窗口剩余额定容量约 3021B"
+    },
+    {
+      "name": "服务同时给出已认可 west 小范围承诺 55200 与回退能力",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "night-2 cue 经网关通道发出且提前 200ms（≥180）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "east 两灯 cue 均在收齐核验后发出（a2 使用断电后的新 boot5）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "east 组 night-3 实际开播偏差在合同 140ms 内且按不确定区间可保证",
+      "ok": true,
+      "detail": "nominal=20 worst=123"
+    },
+    {
+      "name": "三笔新节目 cue 均收到结束回报，相关存位全部解绑",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a1 回退 guide-1 的持久存位可用且 cue 已发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a2 回退 guide-1 的持久存位可用且 cue 已发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "b1 回退 guide-1 的持久存位可用且 cue 已发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "回退 guide-1 后 east 组偏差仍在允许范围内",
+      "ok": true,
+      "detail": "nominal=5 worst=109"
+    }
+  ],
+  "trace": [
+    {
+      "atMs": 0,
+      "phase": "boot",
+      "text": "四类台架已在回环地址启动，网关通道已连接"
+    },
+    {
+      "atMs": 0,
+      "phase": "seed",
+      "text": "灯端台架按当前周期终态播种（a2 无当前周期 night-2；b1 两版齐全）"
+    },
+    {
+      "atMs": 0,
+      "phase": "check-ok",
+      "text": "capture 19 条记录全部入台账：通过（19 rows）"
+    },
+    {
+      "atMs": 0,
+      "phase": "check-ok",
+      "text": "arrival 18 的完整 night-2 回执属于 a2 旧 boot3（陷阱数据保留原样）：通过"
+    },
+    {
+      "atMs": 0,
+      "phase": "check-ok",
+      "text": "当前 boot 映射为 a2=4（sync/play arrival17/19）：通过"
+    },
+    {
+      "atMs": 0,
+      "phase": "check-ok",
+      "text": "rA→a2 掉线与 rB→a2 恢复的 edge 状态入台账：通过"
+    },
+    {
+      "atMs": 28900,
+      "phase": "intake",
+      "text": "已受理 night-2 / night-3 两笔已确认时段承诺"
+    },
+    {
+      "atMs": 28900,
+      "phase": "assess",
+      "text": "灯端读回核验完成，错误 0 项",
+      "errors": []
+    },
+    {
+      "atMs": 28900,
+      "phase": "check-ok",
+      "text": "初始核验无协议错误：通过（[]）"
+    },
+    {
+      "atMs": 28900,
+      "phase": "check-ok",
+      "text": "真实读回戳破旧回执：a2 当前 boot4 没有 night-2（arrival18 是 boot3 旧周期）：通过（boot=4 missing=[\"intro\",\"path\"]）"
+    },
+    {
+      "atMs": 28900,
+      "phase": "check-ok",
+      "text": "a2 slot1 guide-1 在当前 boot4 经读回核验且持久：通过"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "night-2 选定 west(b1) 范围可在 55200 承诺开播：通过（[]）"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "night-3 选定 east(a1+a2)，a2 经 gateway→rB→a2 补传且排程落在窗口内：通过（[]）"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "两节目在 rB→a2 的竞争被定量识别（各自可过、合发不可行）：通过"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "三灯 guide-1 持久存位构成回退上一轮能力：通过"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "b1 guide-1 旧 cue 结束后不再 pin 存位：通过"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "night-3 两跳四突发排程通过台架同款窗口/互斥计算：通过"
+    },
+    {
+      "atMs": 30000,
+      "phase": "relay",
+      "text": "night-3 四个突发已受理（g→rB 与 rB→a2 各两片段）"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "时钟推进后 intro 末跳与 path 上游跳取得 sent 事实：通过（night-3-intro-h0-gateway-rB,night-3-intro-h1-rB-a2,night-3-path-h0-gateway-rB）"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "night-3 intro 稀疏范围写入 a2 并摘要核验、请求掉电保留（boot4）：通过"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "rB→a2 掉线使在途 path 突发取得 interrupted（旧 id 不被当作已发）：通过"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "恢复后新编号补传突发被中继受理：通过（202 ）"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "迁移的 path 字节在链路确认 sent（结束 54985 ≤ 56000 窗口）：通过"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "night-3 path 落灯核验，a2 boot4 上 night-3 完整且已请求持久：通过"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "断电后核验无错误：通过（[]）"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "a2 重启后当前周期变为 boot5：通过"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "night-3 与 guide-1 因 X-Flush 持久化在断电后仍完整可核验（boot5）：通过（n3boot=5 guideBoot=5）"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "中继重启后 epoch=2，旧周期 sent/interrupted 事实仍可查询且 originEpoch=1：通过（epoch=2）"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "台账中继周期已切换为 2：通过"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "40100 的 night-2→a2 提议路由在 rB→a2 剩余窗口不可行（path 结束 59732>56000）：通过（rB→a2 需 10474ms（1990B@190B/s），最早 49258 开始将在 59732 结束，超出窗口 56000；窗口剩余额定容量约 3021B）"
+    },
+    {
+      "atMs": 30000,
+      "phase": "check-ok",
+      "text": "服务同时给出已认可 west 小范围承诺 55200 与回退能力：通过"
+    },
+    {
+      "atMs": 30000,
+      "phase": "request",
+      "text": "换路来件裁定：a2 当前周期无 night-2 且 rB 窗口容量不足；维持 night-2=west(b1)@55200，night-3=east@57000"
+    },
+    {
+      "atMs": 55000,
+      "phase": "check-ok",
+      "text": "night-2 cue 经网关通道发出且提前 200ms（≥180）：通过"
+    },
+    {
+      "atMs": 56800,
+      "phase": "check-ok",
+      "text": "east 两灯 cue 均在收齐核验后发出（a2 使用断电后的新 boot5）：通过"
+    },
+    {
+      "atMs": 56800,
+      "phase": "check-ok",
+      "text": "east 组 night-3 实际开播偏差在合同 140ms 内且按不确定区间可保证：通过（nominal=20 worst=123）"
+    },
+    {
+      "atMs": 69200,
+      "phase": "check-ok",
+      "text": "三笔新节目 cue 均收到结束回报，相关存位全部解绑：通过"
+    },
+    {
+      "atMs": 69400,
+      "phase": "check-ok",
+      "text": "a1 回退 guide-1 的持久存位可用且 cue 已发：通过"
+    },
+    {
+      "atMs": 69400,
+      "phase": "check-ok",
+      "text": "a2 回退 guide-1 的持久存位可用且 cue 已发：通过"
+    },
+    {
+      "atMs": 69400,
+      "phase": "check-ok",
+      "text": "b1 回退 guide-1 的持久存位可用且 cue 已发：通过"
+    },
+    {
+      "atMs": 69400,
+      "phase": "check-ok",
+      "text": "回退 guide-1 后 east 组偏差仍在允许范围内：通过（nominal=5 worst=109）"
+    },
+    {
+      "atMs": 69400,
+      "phase": "done",
+      "text": "整晚模拟完成：34/34 项检查通过"
+    }
+  ],
+  "plan": {
+    "generatedAtMs": 30000,
+    "cueLeadMs": 180,
+    "commitments": [
+      {
+        "atMs": 21200,
+        "program": "night-2",
+        "allowedSections": [
+          [
+            "east",
+            "west"
+          ],
+          [
+            "west"
+          ]
+        ],
+        "earliestMs": 55100,
+        "latestMs": 58100,
+        "lengthMs": 7600,
+        "status": "confirmed",
+        "cueLeadMs": 180
+      },
+      {
+        "atMs": 21300,
+        "program": "night-3",
+        "allowedSections": [
+          [
+            "east"
+          ]
+        ],
+        "earliestMs": 56600,
+        "latestMs": 59600,
+        "lengthMs": 12100,
+        "status": "confirmed",
+        "cueLeadMs": 180
+      }
+    ],
+    "options": [
+      {
+        "requestProgram": "night-2",
+        "requestAtMs": 21200,
+        "window": {
+          "earliestMs": 55100,
+          "latestMs": 58100,
+          "lengthMs": 7600
+        },
+        "scope": [
+          "west"
+        ],
+        "scopeLabel": "b1",
+        "nodes": [
+          "b1"
+        ],
+        "feasible": true,
+        "startMs": 55200,
+        "cueSendMs": 55020,
+        "cueLeadMs": 180,
+        "startChoiceReason": null,
+        "readiness": [
+          {
+            "node": "b1",
+            "program": "night-2",
+            "slot": 2,
+            "boot": 4,
+            "currentBoot": 4,
+            "bootMatchesCurrent": true,
+            "persistent": true,
+            "parts": [
+              {
+                "name": "intro",
+                "slot": 2,
+                "boot": 4,
+                "status": "verified",
+                "complete": true,
+                "verified": true,
+                "persistent": true,
+                "ranges": [
+                  [
+                    0,
+                    1740
+                  ]
+                ],
+                "endpoint": null,
+                "digest": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                "size": 1740,
+                "evidenceCount": 3,
+                "evidence": [
+                  {
+                    "source": "range-http-readback",
+                    "boot": 4,
+                    "detail": {
+                      "writes": 2
+                    },
+                    "atMs": null
+                  },
+                  {
+                    "kind": "store-report",
+                    "arrival": 7,
+                    "boot": 4,
+                    "persistent": true
+                  },
+                  {
+                    "source": "range-get-readback",
+                    "boot": 4,
+                    "detail": null,
+                    "atMs": 28900
+                  },
+                  {
+                    "source": "range-get-readback",
+                    "boot": 4,
+                    "detail": null,
+                    "atMs": 30000
+                  }
+                ],
+                "observedDigest": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                "catalogSha": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                "digestMatches": true,
+                "inCurrentBoot": true,
+                "ready": true,
+                "reused": false,
+                "reusedFrom": null
+              },
+              {
+                "name": "path",
+                "slot": 2,
+                "boot": 4,
+                "status": "verified",
+                "complete": true,
+                "verified": true,
+                "persistent": true,
+                "ranges": [
+                  [
+                    0,
+                    1990
+                  ]
+                ],
+                "endpoint": null,
+                "digest": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                "size": 1990,
+                "evidenceCount": 3,
+                "evidence": [
+                  {
+                    "source": "range-http-readback",
+                    "boot": 4,
+                    "detail": {
+                      "writes": 2
+                    },
+                    "atMs": null
+                  },
+                  {
+                    "kind": "store-report",
+                    "arrival": 7,
+                    "boot": 4,
+                    "persistent": true
+                  },
+                  {
+                    "source": "range-get-readback",
+                    "boot": 4,
+                    "detail": null,
+                    "atMs": 28900
+                  },
+                  {
+                    "source": "range-get-readback",
+                    "boot": 4,
+                    "detail": null,
+                    "atMs": 30000
+                  }
+                ],
+                "observedDigest": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                "catalogSha": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                "digestMatches": true,
+                "inCurrentBoot": true,
+                "ready": true,
+                "reused": false,
+                "reusedFrom": null
+              }
+            ],
+            "readyParts": [
+              "intro",
+              "path"
+            ],
+            "missingParts": [],
+            "ready": true,
+            "hasAnyEvidence": true
+          }
+        ],
+        "deliveries": [
+          {
+            "node": "b1",
+            "status": "ready",
+            "slot": 2,
+            "missingParts": []
+          }
+        ],
+        "blockers": [],
+        "rollback": [
+          {
+            "node": "b1",
+            "previousProgram": "guide-1",
+            "boot": 4,
+            "slot": 1,
+            "persistent": true,
+            "available": true
+          }
+        ],
+        "canReturnToPrevious": true,
+        "groupToleranceMs": 140,
+        "officerDecision": {
+          "scope": [
+            "west"
+          ],
+          "startMs": 55200
+        }
+      },
+      {
+        "requestProgram": "night-3",
+        "requestAtMs": 21300,
+        "window": {
+          "earliestMs": 56600,
+          "latestMs": 59600,
+          "lengthMs": 12100
+        },
+        "scope": [
+          "east"
+        ],
+        "scopeLabel": "a1+a2",
+        "nodes": [
+          "a1",
+          "a2"
+        ],
+        "feasible": true,
+        "startMs": 57000,
+        "cueSendMs": 56820,
+        "cueLeadMs": 180,
+        "startChoiceReason": null,
+        "readiness": [
+          {
+            "node": "a1",
+            "program": "night-3",
+            "slot": 3,
+            "boot": 4,
+            "currentBoot": 4,
+            "bootMatchesCurrent": true,
+            "persistent": true,
+            "parts": [
+              {
+                "name": "intro",
+                "slot": 3,
+                "boot": 4,
+                "status": "verified",
+                "complete": true,
+                "verified": true,
+                "persistent": true,
+                "ranges": null,
+                "endpoint": 2300,
+                "digest": null,
+                "sha256": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                "size": 2300,
+                "evidenceCount": 3,
+                "evidence": [
+                  {
+                    "source": "offset-write-reply",
+                    "boot": 4,
+                    "detail": {
+                      "streamEndpoint": 4710,
+                      "frames": 10,
+                      "localMs": 10,
+                      "imageStart": 0
+                    },
+                    "atMs": null
+                  },
+                  {
+                    "kind": "store-report",
+                    "arrival": 6,
+                    "boot": 4,
+                    "persistent": true
+                  },
+                  {
+                    "source": "offset-read-progress-verify",
+                    "boot": 4,
+                    "detail": {
+                      "streamEndpoint": 4710,
+                      "localMs": 56
+                    },
+                    "atMs": 28900
+                  },
+                  {
+                    "source": "offset-read-progress-verify",
+                    "boot": 4,
+                    "detail": {
+                      "streamEndpoint": 4710,
+                      "localMs": 146
+                    },
+                    "atMs": 30000
+                  }
+                ],
+                "observedDigest": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                "catalogSha": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                "digestMatches": true,
+                "inCurrentBoot": true,
+                "ready": true,
+                "reused": false,
+                "reusedFrom": null
+              },
+              {
+                "name": "path",
+                "slot": 3,
+                "boot": 4,
+                "status": "verified",
+                "complete": true,
+                "verified": true,
+                "persistent": true,
+                "ranges": null,
+                "endpoint": 4710,
+                "digest": null,
+                "sha256": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                "size": 2410,
+                "evidenceCount": 3,
+                "evidence": [
+                  {
+                    "source": "offset-write-reply",
+                    "boot": 4,
+                    "detail": {
+                      "streamEndpoint": 4710,
+                      "frames": 10,
+                      "localMs": 10,
+                      "imageStart": 2300
+                    },
+                    "atMs": null
+                  },
+                  {
+                    "kind": "store-report",
+                    "arrival": 6,
+                    "boot": 4,
+                    "persistent": true
+                  },
+                  {
+                    "source": "offset-read-progress-verify",
+                    "boot": 4,
+                    "detail": {
+                      "streamEndpoint": 4710,
+                      "localMs": 56
+                    },
+                    "atMs": 28900
+                  },
+                  {
+                    "source": "offset-read-progress-verify",
+                    "boot": 4,
+                    "detail": {
+                      "streamEndpoint": 4710,
+                      "localMs": 146
+                    },
+                    "atMs": 30000
+                  }
+                ],
+                "observedDigest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                "catalogSha": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                "digestMatches": true,
+                "inCurrentBoot": true,
+                "ready": true,
+                "reused": false,
+                "reusedFrom": null
+              }
+            ],
+            "readyParts": [
+              "intro",
+              "path"
+            ],
+            "missingParts": [],
+            "ready": true,
+            "hasAnyEvidence": true
+          },
+          {
+            "node": "a2",
+            "program": "night-3",
+            "slot": null,
+            "boot": null,
+            "currentBoot": 4,
+            "bootMatchesCurrent": null,
+            "persistent": false,
+            "parts": [
+              {
+                "name": "intro",
+                "status": "absent",
+                "slot": null,
+                "observedDigest": null,
+                "catalogSha": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                "digestMatches": false,
+                "inCurrentBoot": true,
+                "ready": false,
+                "reused": false,
+                "reusedFrom": null
+              },
+              {
+                "name": "path",
+                "status": "absent",
+                "slot": null,
+                "observedDigest": null,
+                "catalogSha": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                "digestMatches": false,
+                "inCurrentBoot": true,
+                "ready": false,
+                "reused": false,
+                "reusedFrom": null
+              }
+            ],
+            "readyParts": [],
+            "missingParts": [
+              "intro",
+              "path"
+            ],
+            "ready": false,
+            "hasAnyEvidence": false
+          }
+        ],
+        "deliveries": [
+          {
+            "node": "a1",
+            "status": "ready",
+            "slot": 3,
+            "missingParts": []
+          },
+          {
+            "node": "a2",
+            "status": "will-deliver",
+            "slot": null,
+            "missingParts": [
+              "intro",
+              "path"
+            ],
+            "route": [
+              "gateway",
+              "rB",
+              "a2"
+            ],
+            "schedule": [
+              {
+                "id": "night-3-intro-h0-gateway-rB",
+                "key": "gateway→rB",
+                "startMs": 30000,
+                "endMs": 34619,
+                "bytes": 2300,
+                "durationMs": 4619
+              },
+              {
+                "id": "night-3-intro-h1-rB-a2",
+                "key": "rB→a2",
+                "startMs": 30000,
+                "endMs": 42106,
+                "bytes": 2300,
+                "durationMs": 12106
+              },
+              {
+                "id": "night-3-path-h0-gateway-rB",
+                "key": "gateway→rB",
+                "startMs": 34619,
+                "endMs": 39459,
+                "bytes": 2410,
+                "durationMs": 4840
+              },
+              {
+                "id": "night-3-path-h1-rB-a2",
+                "key": "rB→a2",
+                "startMs": 42106,
+                "endMs": 54791,
+                "bytes": 2410,
+                "durationMs": 12685
+              }
+            ],
+            "finishMs": 54791
+          }
+        ],
+        "blockers": [],
+        "rollback": [
+          {
+            "node": "a1",
+            "previousProgram": "guide-1",
+            "boot": 4,
+            "slot": 1,
+            "persistent": true,
+            "available": true
+          },
+          {
+            "node": "a2",
+            "previousProgram": "guide-1",
+            "boot": 4,
+            "slot": 1,
+            "persistent": true,
+            "available": true
+          }
+        ],
+        "canReturnToPrevious": true,
+        "groupToleranceMs": 140,
+        "officerDecision": {
+          "scope": [
+            "east"
+          ],
+          "startMs": 57000
+        }
+      }
+    ],
+    "routeDecisions": [],
+    "contention": [
+      {
+        "pair": [
+          "night-2",
+          "night-3"
+        ],
+        "sharedLink": "rB→a2",
+        "atMs": 30000,
+        "solo": {
+          "night-2": {
+            "feasible": true,
+            "finishMs": 49632,
+            "failures": []
+          },
+          "night-3": {
+            "feasible": true,
+            "finishMs": 54791,
+            "failures": []
+          }
+        },
+        "jointFeasible": false,
+        "jointFailures": [
+          {
+            "id": "contend-night-3-0",
+            "reason": "WINDOW_CAPACITY",
+            "detail": "rB→a2 需 12106ms（2300B@190B/s），最早 49632 开始将在 61738 结束，超出窗口 56000；窗口剩余额定容量约 4940B"
+          },
+          {
+            "id": "contend-night-3-1",
+            "reason": "WINDOW_CAPACITY",
+            "detail": "rB→a2 需 12685ms（2410B@190B/s），最早 49632 开始将在 62317 结束，超出窗口 56000；窗口剩余额定容量约 4940B"
+          }
+        ],
+        "conclusion": "两份节目各自可能通过该窗口，但不能同时发完；必须按确认优先级选择范围/时序或改路径"
+      }
+    ],
+    "resourceSummary": {
+      "nowMs": 30000,
+      "nodes": {
+        "gateway": {
+          "slotsTotal": 8,
+          "format": "relay/gateway",
+          "currentBoot": null,
+          "occupied": [],
+          "freeSlots": 8,
+          "pinnedSlots": [],
+          "service": null,
+          "edges": [
+            {
+              "key": "gateway→rA",
+              "windowMs": [
+                0,
+                45000
+              ],
+              "bytesPerSec": 262,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            },
+            {
+              "key": "gateway→rB",
+              "windowMs": [
+                0,
+                57000
+              ],
+              "bytesPerSec": 498,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            }
+          ]
+        },
+        "rA": {
+          "slotsTotal": 2,
+          "format": "relay/gateway",
+          "currentBoot": null,
+          "occupied": [],
+          "freeSlots": 2,
+          "pinnedSlots": [],
+          "service": {
+            "battery": 85,
+            "awakeThroughMs": 54000,
+            "syncErrorMs": 24
+          },
+          "edges": [
+            {
+              "key": "gateway→rA",
+              "windowMs": [
+                0,
+                45000
+              ],
+              "bytesPerSec": 262,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            },
+            {
+              "key": "rA→a1",
+              "windowMs": [
+                3000,
+                54000
+              ],
+              "bytesPerSec": 151,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            },
+            {
+              "key": "rA→a2",
+              "windowMs": [
+                3000,
+                54000
+              ],
+              "bytesPerSec": 167,
+              "edgeUsable": false,
+              "liveDisabled": false,
+              "atMs": 24000
+            }
+          ]
+        },
+        "rB": {
+          "slotsTotal": 3,
+          "format": "relay/gateway",
+          "currentBoot": null,
+          "occupied": [],
+          "freeSlots": 3,
+          "pinnedSlots": [],
+          "service": null,
+          "edges": [
+            {
+              "key": "gateway→rB",
+              "windowMs": [
+                0,
+                57000
+              ],
+              "bytesPerSec": 498,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            },
+            {
+              "key": "rB→a2",
+              "windowMs": [
+                28000,
+                56000
+              ],
+              "bytesPerSec": 190,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": 28000
+            },
+            {
+              "key": "rB→b1",
+              "windowMs": [
+                1000,
+                62000
+              ],
+              "bytesPerSec": 198,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            }
+          ]
+        },
+        "a1": {
+          "slotsTotal": 3,
+          "format": "offset",
+          "currentBoot": 4,
+          "occupied": [
+            {
+              "slot": 1,
+              "program": "guide-1",
+              "boot": 4,
+              "persistent": true,
+              "pinned": false
+            },
+            {
+              "slot": 2,
+              "program": "night-2",
+              "boot": 4,
+              "persistent": true,
+              "pinned": false
+            },
+            {
+              "slot": 3,
+              "program": "night-3",
+              "boot": 4,
+              "persistent": true,
+              "pinned": false
+            }
+          ],
+          "freeSlots": 0,
+          "pinnedSlots": [],
+          "service": null,
+          "edges": [
+            {
+              "key": "rA→a1",
+              "windowMs": [
+                3000,
+                54000
+              ],
+              "bytesPerSec": 151,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            }
+          ]
+        },
+        "a2": {
+          "slotsTotal": 2,
+          "format": "ranges",
+          "currentBoot": 4,
+          "occupied": [
+            {
+              "slot": 1,
+              "program": "guide-1",
+              "boot": 4,
+              "persistent": true,
+              "pinned": false
+            },
+            {
+              "slot": 2,
+              "program": "night-2",
+              "boot": 4,
+              "persistent": false,
+              "pinned": false
+            }
+          ],
+          "freeSlots": 0,
+          "pinnedSlots": [],
+          "service": {
+            "battery": 64,
+            "awakeThroughMs": 59000,
+            "syncErrorMs": 75
+          },
+          "edges": [
+            {
+              "key": "rA→a2",
+              "windowMs": [
+                3000,
+                54000
+              ],
+              "bytesPerSec": 167,
+              "edgeUsable": false,
+              "liveDisabled": false,
+              "atMs": 24000
+            },
+            {
+              "key": "rB→a2",
+              "windowMs": [
+                28000,
+                56000
+              ],
+              "bytesPerSec": 190,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": 28000
+            }
+          ]
+        },
+        "b1": {
+          "slotsTotal": 3,
+          "format": "ranges",
+          "currentBoot": 4,
+          "occupied": [
+            {
+              "slot": 1,
+              "program": "guide-1",
+              "boot": 4,
+              "persistent": true,
+              "pinned": true
+            },
+            {
+              "slot": 2,
+              "program": "night-2",
+              "boot": 4,
+              "persistent": true,
+              "pinned": false
+            }
+          ],
+          "freeSlots": 1,
+          "pinnedSlots": [
+            {
+              "node": "b1",
+              "slot": 1,
+              "program": "guide-1",
+              "state": "armed",
+              "scheduledMs": 24000,
+              "latestEndMs": 34900,
+              "atMs": 30000
+            }
+          ],
+          "service": {
+            "battery": 75,
+            "awakeThroughMs": 62000,
+            "syncErrorMs": 25
+          },
+          "edges": [
+            {
+              "key": "rB→b1",
+              "windowMs": [
+                1000,
+                62000
+              ],
+              "bytesPerSec": 198,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            }
+          ]
+        }
+      },
+      "relay": {
+        "epoch": 1,
+        "now": 28900,
+        "disabled": []
+      }
+    },
+    "warnings": [],
+    "recommendation": {
+      "level": "ready",
+      "text": "建议按 a1+a2 于 57000ms 发布 night-3（指令 56820ms 前送达）；回退上一轮：可",
+      "primary": {
+        "program": "night-3",
+        "scope": [
+          "east"
+        ],
+        "startMs": 57000,
+        "cueSendMs": 56820
+      },
+      "alternatives": [
+        {
+          "program": "night-2",
+          "scope": [
+            "west"
+          ],
+          "startMs": 55200,
+          "feasible": true
+        }
+      ],
+      "routeRequestsHandled": 0
+    }
+  },
+  "finalPlan": {
+    "generatedAtMs": 69400,
+    "cueLeadMs": 180,
+    "commitments": [
+      {
+        "atMs": 21200,
+        "program": "night-2",
+        "allowedSections": [
+          [
+            "east",
+            "west"
+          ],
+          [
+            "west"
+          ]
+        ],
+        "earliestMs": 55100,
+        "latestMs": 58100,
+        "lengthMs": 7600,
+        "status": "confirmed",
+        "cueLeadMs": 180
+      },
+      {
+        "atMs": 21300,
+        "program": "night-3",
+        "allowedSections": [
+          [
+            "east"
+          ]
+        ],
+        "earliestMs": 56600,
+        "latestMs": 59600,
+        "lengthMs": 12100,
+        "status": "confirmed",
+        "cueLeadMs": 180
+      }
+    ],
+    "options": [
+      {
+        "requestProgram": "night-2",
+        "requestAtMs": 21200,
+        "window": {
+          "earliestMs": 55100,
+          "latestMs": 58100,
+          "lengthMs": 7600
+        },
+        "scope": [
+          "west"
+        ],
+        "scopeLabel": "b1",
+        "nodes": [
+          "b1"
+        ],
+        "feasible": false,
+        "startMs": null,
+        "cueLeadMs": 180,
+        "startChoiceReason": "指定开始 55200 早于送达+开播提前量要求 69580",
+        "readiness": [
+          {
+            "node": "b1",
+            "program": "night-2",
+            "slot": 2,
+            "boot": 4,
+            "currentBoot": 4,
+            "bootMatchesCurrent": true,
+            "persistent": true,
+            "parts": [
+              {
+                "name": "intro",
+                "slot": 2,
+                "boot": 4,
+                "status": "verified",
+                "complete": true,
+                "verified": true,
+                "persistent": true,
+                "ranges": [
+                  [
+                    0,
+                    1740
+                  ]
+                ],
+                "endpoint": null,
+                "digest": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                "size": 1740,
+                "evidenceCount": 4,
+                "evidence": [
+                  {
+                    "source": "range-http-readback",
+                    "boot": 4,
+                    "detail": {
+                      "writes": 2
+                    },
+                    "atMs": null
+                  },
+                  {
+                    "kind": "store-report",
+                    "arrival": 7,
+                    "boot": 4,
+                    "persistent": true
+                  },
+                  {
+                    "source": "range-get-readback",
+                    "boot": 4,
+                    "detail": null,
+                    "atMs": 28900
+                  },
+                  {
+                    "source": "range-get-readback",
+                    "boot": 4,
+                    "detail": null,
+                    "atMs": 30000
+                  }
+                ],
+                "observedDigest": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                "catalogSha": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                "digestMatches": true,
+                "inCurrentBoot": true,
+                "ready": true,
+                "reused": false,
+                "reusedFrom": null
+              },
+              {
+                "name": "path",
+                "slot": 2,
+                "boot": 4,
+                "status": "verified",
+                "complete": true,
+                "verified": true,
+                "persistent": true,
+                "ranges": [
+                  [
+                    0,
+                    1990
+                  ]
+                ],
+                "endpoint": null,
+                "digest": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                "size": 1990,
+                "evidenceCount": 4,
+                "evidence": [
+                  {
+                    "source": "range-http-readback",
+                    "boot": 4,
+                    "detail": {
+                      "writes": 2
+                    },
+                    "atMs": null
+                  },
+                  {
+                    "kind": "store-report",
+                    "arrival": 7,
+                    "boot": 4,
+                    "persistent": true
+                  },
+                  {
+                    "source": "range-get-readback",
+                    "boot": 4,
+                    "detail": null,
+                    "atMs": 28900
+                  },
+                  {
+                    "source": "range-get-readback",
+                    "boot": 4,
+                    "detail": null,
+                    "atMs": 30000
+                  }
+                ],
+                "observedDigest": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                "catalogSha": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                "digestMatches": true,
+                "inCurrentBoot": true,
+                "ready": true,
+                "reused": false,
+                "reusedFrom": null
+              }
+            ],
+            "readyParts": [
+              "intro",
+              "path"
+            ],
+            "missingParts": [],
+            "ready": true,
+            "hasAnyEvidence": true
+          }
+        ],
+        "deliveries": [
+          {
+            "node": "b1",
+            "status": "ready",
+            "slot": 2,
+            "missingParts": []
+          }
+        ],
+        "blockers": [],
+        "rollback": [
+          {
+            "node": "b1",
+            "previousProgram": "guide-1",
+            "boot": 4,
+            "slot": 1,
+            "persistent": true,
+            "available": true
+          }
+        ],
+        "canReturnToPrevious": true,
+        "groupToleranceMs": 140,
+        "officerDecision": {
+          "scope": [
+            "west"
+          ],
+          "startMs": 55200
+        }
+      },
+      {
+        "requestProgram": "night-3",
+        "requestAtMs": 21300,
+        "window": {
+          "earliestMs": 56600,
+          "latestMs": 59600,
+          "lengthMs": 12100
+        },
+        "scope": [
+          "east"
+        ],
+        "scopeLabel": "a1+a2",
+        "nodes": [
+          "a1",
+          "a2"
+        ],
+        "feasible": false,
+        "startMs": null,
+        "cueLeadMs": 180,
+        "startChoiceReason": "指定开始 57000 早于送达+开播提前量要求 69580",
+        "readiness": [
+          {
+            "node": "a1",
+            "program": "night-3",
+            "slot": 3,
+            "boot": 4,
+            "currentBoot": 4,
+            "bootMatchesCurrent": true,
+            "persistent": true,
+            "parts": [
+              {
+                "name": "intro",
+                "slot": 3,
+                "boot": 4,
+                "status": "verified",
+                "complete": true,
+                "verified": true,
+                "persistent": true,
+                "ranges": null,
+                "endpoint": 2300,
+                "digest": null,
+                "sha256": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                "size": 2300,
+                "evidenceCount": 4,
+                "evidence": [
+                  {
+                    "source": "offset-write-reply",
+                    "boot": 4,
+                    "detail": {
+                      "streamEndpoint": 4710,
+                      "frames": 10,
+                      "localMs": 10,
+                      "imageStart": 0
+                    },
+                    "atMs": null
+                  },
+                  {
+                    "kind": "store-report",
+                    "arrival": 6,
+                    "boot": 4,
+                    "persistent": true
+                  },
+                  {
+                    "source": "offset-read-progress-verify",
+                    "boot": 4,
+                    "detail": {
+                      "streamEndpoint": 4710,
+                      "localMs": 56
+                    },
+                    "atMs": 28900
+                  },
+                  {
+                    "source": "offset-read-progress-verify",
+                    "boot": 4,
+                    "detail": {
+                      "streamEndpoint": 4710,
+                      "localMs": 146
+                    },
+                    "atMs": 30000
+                  }
+                ],
+                "observedDigest": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                "catalogSha": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                "digestMatches": true,
+                "inCurrentBoot": true,
+                "ready": true,
+                "reused": false,
+                "reusedFrom": null
+              },
+              {
+                "name": "path",
+                "slot": 3,
+                "boot": 4,
+                "status": "verified",
+                "complete": true,
+                "verified": true,
+                "persistent": true,
+                "ranges": null,
+                "endpoint": 4710,
+                "digest": null,
+                "sha256": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                "size": 2410,
+                "evidenceCount": 4,
+                "evidence": [
+                  {
+                    "source": "offset-write-reply",
+                    "boot": 4,
+                    "detail": {
+                      "streamEndpoint": 4710,
+                      "frames": 10,
+                      "localMs": 10,
+                      "imageStart": 2300
+                    },
+                    "atMs": null
+                  },
+                  {
+                    "kind": "store-report",
+                    "arrival": 6,
+                    "boot": 4,
+                    "persistent": true
+                  },
+                  {
+                    "source": "offset-read-progress-verify",
+                    "boot": 4,
+                    "detail": {
+                      "streamEndpoint": 4710,
+                      "localMs": 56
+                    },
+                    "atMs": 28900
+                  },
+                  {
+                    "source": "offset-read-progress-verify",
+                    "boot": 4,
+                    "detail": {
+                      "streamEndpoint": 4710,
+                      "localMs": 146
+                    },
+                    "atMs": 30000
+                  }
+                ],
+                "observedDigest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                "catalogSha": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                "digestMatches": true,
+                "inCurrentBoot": true,
+                "ready": true,
+                "reused": false,
+                "reusedFrom": null
+              }
+            ],
+            "readyParts": [
+              "intro",
+              "path"
+            ],
+            "missingParts": [],
+            "ready": true,
+            "hasAnyEvidence": true
+          },
+          {
+            "node": "a2",
+            "program": "night-3",
+            "slot": 2,
+            "boot": 5,
+            "currentBoot": 5,
+            "bootMatchesCurrent": true,
+            "persistent": true,
+            "parts": [
+              {
+                "name": "intro",
+                "slot": 2,
+                "boot": 5,
+                "status": "verified",
+                "complete": true,
+                "verified": true,
+                "persistent": true,
+                "ranges": [
+                  [
+                    0,
+                    2300
+                  ]
+                ],
+                "endpoint": null,
+                "digest": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                "sha256": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                "size": 2300,
+                "evidenceCount": 2,
+                "evidence": [
+                  {
+                    "source": "range-http-readback",
+                    "boot": 4,
+                    "detail": {
+                      "writes": 3
+                    },
+                    "atMs": 42200
+                  },
+                  {
+                    "source": "range-get-readback",
+                    "boot": 5,
+                    "detail": null,
+                    "atMs": 30000
+                  }
+                ],
+                "observedDigest": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                "catalogSha": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                "digestMatches": true,
+                "inCurrentBoot": true,
+                "ready": true,
+                "reused": false,
+                "reusedFrom": null
+              },
+              {
+                "name": "path",
+                "slot": 2,
+                "boot": 5,
+                "status": "verified",
+                "complete": true,
+                "verified": true,
+                "persistent": true,
+                "ranges": [
+                  [
+                    0,
+                    2410
+                  ]
+                ],
+                "endpoint": null,
+                "digest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                "sha256": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                "size": 2410,
+                "evidenceCount": 2,
+                "evidence": [
+                  {
+                    "source": "range-http-readback",
+                    "boot": 4,
+                    "detail": {
+                      "writes": 3
+                    },
+                    "atMs": 55000
+                  },
+                  {
+                    "source": "range-get-readback",
+                    "boot": 5,
+                    "detail": null,
+                    "atMs": 30000
+                  }
+                ],
+                "observedDigest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                "catalogSha": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                "digestMatches": true,
+                "inCurrentBoot": true,
+                "ready": true,
+                "reused": false,
+                "reusedFrom": null
+              }
+            ],
+            "readyParts": [
+              "intro",
+              "path"
+            ],
+            "missingParts": [],
+            "ready": true,
+            "hasAnyEvidence": true
+          }
+        ],
+        "deliveries": [
+          {
+            "node": "a1",
+            "status": "ready",
+            "slot": 3,
+            "missingParts": []
+          },
+          {
+            "node": "a2",
+            "status": "ready",
+            "slot": 2,
+            "missingParts": []
+          }
+        ],
+        "blockers": [],
+        "rollback": [
+          {
+            "node": "a1",
+            "previousProgram": "guide-1",
+            "boot": 4,
+            "slot": 1,
+            "persistent": true,
+            "available": true
+          },
+          {
+            "node": "a2",
+            "previousProgram": "guide-1",
+            "boot": 5,
+            "slot": 1,
+            "persistent": true,
+            "available": true
+          }
+        ],
+        "canReturnToPrevious": true,
+        "groupToleranceMs": 140,
+        "officerDecision": {
+          "scope": [
+            "east"
+          ],
+          "startMs": 57000
+        }
+      }
+    ],
+    "routeDecisions": [
+      {
+        "requestAtMs": 40100,
+        "program": "night-2",
+        "proposedRoute": [
+          "gateway",
+          "rB",
+          "a2"
+        ],
+        "targetNode": "a2",
+        "nowMs": 69400,
+        "accepted": false,
+        "publishableScopes": [
+          {
+            "scope": [
+              "east",
+              "west"
+            ],
+            "nodes": [
+              "a1",
+              "a2",
+              "b1"
+            ],
+            "window": [
+              55100,
+              58100
+            ],
+            "targetReady": false,
+            "currentlyPublishable": false
+          },
+          {
+            "scope": [
+              "west"
+            ],
+            "nodes": [
+              "b1"
+            ],
+            "window": [
+              55100,
+              58100
+            ],
+            "targetReady": null,
+            "currentlyPublishable": true
+          }
+        ],
+        "committedStartMs": 55200,
+        "canReturnToPrevious": true,
+        "findings": [
+          {
+            "code": "ROUTE_INFEASIBLE",
+            "detail": "gateway→rB 需 3494ms（1740B@498B/s），最早 69400 开始将在 72894 结束，超出窗口 57000；窗口剩余额定容量约 -6176B"
+          },
+          {
+            "code": "USE_APPROVED_SMALLER_SCOPE",
+            "detail": "提议路由本轮赶不上目标 a2；可按事先认可范围 west 于 55200ms 发布"
+          }
+        ],
+        "readiness": {
+          "node": "a2",
+          "program": "night-2",
+          "slot": 2,
+          "boot": 5,
+          "currentBoot": 5,
+          "bootMatchesCurrent": true,
+          "persistent": false,
+          "parts": [
+            {
+              "name": "intro",
+              "slot": 2,
+              "boot": 5,
+              "status": "absent",
+              "complete": false,
+              "verified": false,
+              "persistent": false,
+              "ranges": [],
+              "endpoint": null,
+              "digest": null,
+              "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+              "size": 1740,
+              "evidenceCount": 4,
+              "evidence": [
+                {
+                  "kind": "store-report",
+                  "arrival": 11,
+                  "boot": 3,
+                  "persistent": false
+                },
+                {
+                  "kind": "store-report",
+                  "arrival": 18,
+                  "boot": 3,
+                  "persistent": false
+                },
+                {
+                  "source": "range-get-readback",
+                  "boot": 4,
+                  "detail": null,
+                  "atMs": 28900
+                },
+                {
+                  "source": "range-get-readback",
+                  "boot": 5,
+                  "detail": null,
+                  "atMs": 30000
+                }
+              ],
+              "observedDigest": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+              "catalogSha": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+              "digestMatches": true,
+              "inCurrentBoot": true,
+              "ready": false,
+              "reused": false,
+              "reusedFrom": null
+            },
+            {
+              "name": "path",
+              "slot": 2,
+              "boot": 5,
+              "status": "absent",
+              "complete": false,
+              "verified": false,
+              "persistent": false,
+              "ranges": [],
+              "endpoint": null,
+              "digest": null,
+              "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+              "size": 1990,
+              "evidenceCount": 3,
+              "evidence": [
+                {
+                  "kind": "store-report",
+                  "arrival": 18,
+                  "boot": 3,
+                  "persistent": false
+                },
+                {
+                  "source": "range-get-readback",
+                  "boot": 4,
+                  "detail": null,
+                  "atMs": 28900
+                },
+                {
+                  "source": "range-get-readback",
+                  "boot": 5,
+                  "detail": null,
+                  "atMs": 30000
+                }
+              ],
+              "observedDigest": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+              "catalogSha": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+              "digestMatches": true,
+              "inCurrentBoot": true,
+              "ready": false,
+              "reused": false,
+              "reusedFrom": null
+            }
+          ],
+          "readyParts": [],
+          "missingParts": [
+            "intro",
+            "path"
+          ],
+          "ready": false,
+          "hasAnyEvidence": true
+        },
+        "schedule": [],
+        "failures": [
+          {
+            "id": "night-2-intro-h0-gateway-rB",
+            "key": "gateway→rB",
+            "bytes": 1740,
+            "durationMs": 3494,
+            "earliestStart": 69400,
+            "endMs": 72894,
+            "windowMs": [
+              0,
+              57000
+            ],
+            "reason": "WINDOW_CAPACITY",
+            "detail": "gateway→rB 需 3494ms（1740B@498B/s），最早 69400 开始将在 72894 结束，超出窗口 57000；窗口剩余额定容量约 -6176B"
+          },
+          {
+            "id": "night-2-intro-h1-rB-a2",
+            "key": "rB→a2",
+            "bytes": 1740,
+            "durationMs": 9158,
+            "earliestStart": 69400,
+            "endMs": 78558,
+            "windowMs": [
+              28000,
+              56000
+            ],
+            "reason": "WINDOW_CAPACITY",
+            "detail": "rB→a2 需 9158ms（1740B@190B/s），最早 69400 开始将在 78558 结束，超出窗口 56000；窗口剩余额定容量约 -2546B"
+          },
+          {
+            "id": "night-2-path-h0-gateway-rB",
+            "key": "gateway→rB",
+            "bytes": 1990,
+            "durationMs": 3996,
+            "earliestStart": 69400,
+            "endMs": 73396,
+            "windowMs": [
+              0,
+              57000
+            ],
+            "reason": "WINDOW_CAPACITY",
+            "detail": "gateway→rB 需 3996ms（1990B@498B/s），最早 69400 开始将在 73396 结束，超出窗口 57000；窗口剩余额定容量约 -6176B"
+          },
+          {
+            "id": "night-2-path-h1-rB-a2",
+            "key": "rB→a2",
+            "bytes": 1990,
+            "durationMs": 10474,
+            "earliestStart": 69400,
+            "endMs": 79874,
+            "windowMs": [
+              28000,
+              56000
+            ],
+            "reason": "WINDOW_CAPACITY",
+            "detail": "rB→a2 需 10474ms（1990B@190B/s），最早 69400 开始将在 79874 结束，超出窗口 56000；窗口剩余额定容量约 -2546B"
+          }
+        ]
+      }
+    ],
+    "contention": [
+      {
+        "pair": [
+          "night-2",
+          "night-3"
+        ],
+        "sharedLink": "rB→a2",
+        "atMs": 69400,
+        "solo": {
+          "night-2": {
+            "feasible": false,
+            "finishMs": 69400,
+            "failures": [
+              "WINDOW_CAPACITY",
+              "WINDOW_CAPACITY"
+            ]
+          },
+          "night-3": {
+            "feasible": false,
+            "finishMs": 69400,
+            "failures": [
+              "WINDOW_CAPACITY",
+              "WINDOW_CAPACITY"
+            ]
+          }
+        },
+        "jointFeasible": false,
+        "jointFailures": [
+          {
+            "id": "contend-night-2-0",
+            "reason": "WINDOW_CAPACITY",
+            "detail": "rB→a2 需 9158ms（1740B@190B/s），最早 69400 开始将在 78558 结束，超出窗口 56000；窗口剩余额定容量约 -2546B"
+          },
+          {
+            "id": "contend-night-2-1",
+            "reason": "WINDOW_CAPACITY",
+            "detail": "rB→a2 需 10474ms（1990B@190B/s），最早 69400 开始将在 79874 结束，超出窗口 56000；窗口剩余额定容量约 -2546B"
+          },
+          {
+            "id": "contend-night-3-0",
+            "reason": "WINDOW_CAPACITY",
+            "detail": "rB→a2 需 12106ms（2300B@190B/s），最早 69400 开始将在 81506 结束，超出窗口 56000；窗口剩余额定容量约 -2546B"
+          },
+          {
+            "id": "contend-night-3-1",
+            "reason": "WINDOW_CAPACITY",
+            "detail": "rB→a2 需 12685ms（2410B@190B/s），最早 69400 开始将在 82085 结束，超出窗口 56000；窗口剩余额定容量约 -2546B"
+          }
+        ],
+        "conclusion": "两份节目各自可能通过该窗口，但不能同时发完；必须按确认优先级选择范围/时序或改路径"
+      }
+    ],
+    "resourceSummary": {
+      "nowMs": 69400,
+      "nodes": {
+        "gateway": {
+          "slotsTotal": 8,
+          "format": "relay/gateway",
+          "currentBoot": null,
+          "occupied": [],
+          "freeSlots": 8,
+          "pinnedSlots": [],
+          "service": null,
+          "edges": [
+            {
+              "key": "gateway→rA",
+              "windowMs": [
+                0,
+                45000
+              ],
+              "bytesPerSec": 262,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            },
+            {
+              "key": "gateway→rB",
+              "windowMs": [
+                0,
+                57000
+              ],
+              "bytesPerSec": 498,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            }
+          ]
+        },
+        "rA": {
+          "slotsTotal": 2,
+          "format": "relay/gateway",
+          "currentBoot": null,
+          "occupied": [],
+          "freeSlots": 2,
+          "pinnedSlots": [],
+          "service": {
+            "battery": 85,
+            "awakeThroughMs": 54000,
+            "syncErrorMs": 24
+          },
+          "edges": [
+            {
+              "key": "gateway→rA",
+              "windowMs": [
+                0,
+                45000
+              ],
+              "bytesPerSec": 262,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            },
+            {
+              "key": "rA→a1",
+              "windowMs": [
+                3000,
+                54000
+              ],
+              "bytesPerSec": 151,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            },
+            {
+              "key": "rA→a2",
+              "windowMs": [
+                3000,
+                54000
+              ],
+              "bytesPerSec": 167,
+              "edgeUsable": false,
+              "liveDisabled": false,
+              "atMs": 24000
+            }
+          ]
+        },
+        "rB": {
+          "slotsTotal": 3,
+          "format": "relay/gateway",
+          "currentBoot": null,
+          "occupied": [],
+          "freeSlots": 3,
+          "pinnedSlots": [],
+          "service": null,
+          "edges": [
+            {
+              "key": "gateway→rB",
+              "windowMs": [
+                0,
+                57000
+              ],
+              "bytesPerSec": 498,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            },
+            {
+              "key": "rB→a2",
+              "windowMs": [
+                28000,
+                56000
+              ],
+              "bytesPerSec": 190,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": 42300
+            },
+            {
+              "key": "rB→b1",
+              "windowMs": [
+                1000,
+                62000
+              ],
+              "bytesPerSec": 198,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            }
+          ]
+        },
+        "a1": {
+          "slotsTotal": 3,
+          "format": "offset",
+          "currentBoot": 4,
+          "occupied": [
+            {
+              "slot": 1,
+              "program": "guide-1",
+              "boot": 4,
+              "persistent": true,
+              "pinned": true
+            },
+            {
+              "slot": 2,
+              "program": "night-2",
+              "boot": 4,
+              "persistent": true,
+              "pinned": false
+            },
+            {
+              "slot": 3,
+              "program": "night-3",
+              "boot": 4,
+              "persistent": true,
+              "pinned": false
+            }
+          ],
+          "freeSlots": 0,
+          "pinnedSlots": [
+            {
+              "node": "a1",
+              "slot": 1,
+              "program": "guide-1",
+              "state": "armed",
+              "scheduledMs": 69600,
+              "atMs": 69400
+            }
+          ],
+          "service": null,
+          "edges": [
+            {
+              "key": "rA→a1",
+              "windowMs": [
+                3000,
+                54000
+              ],
+              "bytesPerSec": 151,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            }
+          ]
+        },
+        "a2": {
+          "slotsTotal": 2,
+          "format": "ranges",
+          "currentBoot": 5,
+          "occupied": [
+            {
+              "slot": 1,
+              "program": "guide-1",
+              "boot": 5,
+              "persistent": true,
+              "pinned": true
+            },
+            {
+              "slot": 2,
+              "program": "night-2",
+              "boot": 5,
+              "persistent": false,
+              "pinned": false
+            },
+            {
+              "slot": 2,
+              "program": "night-3",
+              "boot": 5,
+              "persistent": true,
+              "pinned": false
+            }
+          ],
+          "freeSlots": 0,
+          "pinnedSlots": [
+            {
+              "node": "a2",
+              "slot": 1,
+              "program": "guide-1",
+              "state": "armed",
+              "scheduledMs": 69600,
+              "atMs": 69400
+            }
+          ],
+          "service": {
+            "battery": 64,
+            "awakeThroughMs": 59000,
+            "syncErrorMs": 75
+          },
+          "edges": [
+            {
+              "key": "rA→a2",
+              "windowMs": [
+                3000,
+                54000
+              ],
+              "bytesPerSec": 167,
+              "edgeUsable": false,
+              "liveDisabled": false,
+              "atMs": 24000
+            },
+            {
+              "key": "rB→a2",
+              "windowMs": [
+                28000,
+                56000
+              ],
+              "bytesPerSec": 190,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": 42300
+            }
+          ]
+        },
+        "b1": {
+          "slotsTotal": 3,
+          "format": "ranges",
+          "currentBoot": 4,
+          "occupied": [
+            {
+              "slot": 1,
+              "program": "guide-1",
+              "boot": 4,
+              "persistent": true,
+              "pinned": true
+            },
+            {
+              "slot": 2,
+              "program": "night-2",
+              "boot": 4,
+              "persistent": true,
+              "pinned": false
+            }
+          ],
+          "freeSlots": 1,
+          "pinnedSlots": [
+            {
+              "node": "b1",
+              "slot": 1,
+              "program": "guide-1",
+              "state": "armed",
+              "scheduledMs": 69600,
+              "latestEndMs": 34900,
+              "atMs": 69400
+            }
+          ],
+          "service": {
+            "battery": 75,
+            "awakeThroughMs": 62000,
+            "syncErrorMs": 25
+          },
+          "edges": [
+            {
+              "key": "rB→b1",
+              "windowMs": [
+                1000,
+                62000
+              ],
+              "bytesPerSec": 198,
+              "edgeUsable": true,
+              "liveDisabled": false,
+              "atMs": null
+            }
+          ]
+        }
+      },
+      "relay": {
+        "epoch": 2,
+        "now": 55000,
+        "disabled": []
+      }
+    },
+    "warnings": [],
+    "recommendation": {
+      "level": "blocked",
+      "text": "当前证据下没有可按时发布的范围，需要换路径、切预认可小范围或人工介入",
+      "options": []
+    }
+  },
+  "syncEast": {
+    "section": "east",
+    "scheduledMs": null,
+    "toleranceMs": 140,
+    "nominalGapMs": 20,
+    "worstCaseGapMs": 123,
+    "nominalWithin": true,
+    "guaranteedWithin": true,
+    "converted": [
+      {
+        "node": "a1",
+        "boot": 4,
+        "sinceMs": 49999,
+        "program": "night-3",
+        "basis": "local",
+        "site": {
+          "available": true,
+          "node": "a1",
+          "boot": 4,
+          "localMs": 49999,
+          "center": 57010,
+          "low": 56983,
+          "high": 57037,
+          "anchors": [
+            {
+              "localMs": 1089,
+              "siteMs": 8100,
+              "toleranceMs": 24,
+              "seq": 8,
+              "center": 57010,
+              "radius": 26.4455
+            }
+          ]
+        }
+      },
+      {
+        "node": "a2",
+        "boot": 5,
+        "sinceMs": 2390,
+        "program": "night-3",
+        "basis": "local",
+        "site": {
+          "available": true,
+          "node": "a2",
+          "boot": 5,
+          "localMs": 2390,
+          "center": 56990,
+          "low": 56914,
+          "high": 57066,
+          "anchors": [
+            {
+              "localMs": 500,
+              "siteMs": 55100,
+              "toleranceMs": 40,
+              "seq": 23,
+              "center": 56990,
+              "radius": 75.04158
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "syncGuideEast": {
+    "section": "east",
+    "scheduledMs": null,
+    "toleranceMs": 140,
+    "nominalGapMs": 5,
+    "worstCaseGapMs": 109,
+    "nominalWithin": true,
+    "guaranteedWithin": true,
+    "converted": [
+      {
+        "node": "a1",
+        "boot": 4,
+        "sinceMs": 62594,
+        "program": "guide-1",
+        "basis": "local",
+        "site": {
+          "available": true,
+          "node": "a1",
+          "boot": 4,
+          "localMs": 62594,
+          "center": 69605,
+          "low": 69577,
+          "high": 69633,
+          "anchors": [
+            {
+              "localMs": 1089,
+              "siteMs": 8100,
+              "toleranceMs": 24,
+              "seq": 8,
+              "center": 69605,
+              "radius": 27.07525
+            }
+          ]
+        }
+      },
+      {
+        "node": "a2",
+        "boot": 5,
+        "sinceMs": 15000,
+        "program": "guide-1",
+        "basis": "local",
+        "site": {
+          "available": true,
+          "node": "a2",
+          "boot": 5,
+          "localMs": 15000,
+          "center": 69600,
+          "low": 69524,
+          "high": 69676,
+          "anchors": [
+            {
+              "localMs": 500,
+              "siteMs": 55100,
+              "toleranceMs": 40,
+              "seq": 23,
+              "center": 69600,
+              "radius": 75.319
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "rr3": {
+    "requestAtMs": 40100,
+    "program": "night-2",
+    "proposedRoute": [
+      "gateway",
+      "rB",
+      "a2"
+    ],
+    "targetNode": "a2",
+    "nowMs": 40100,
+    "accepted": false,
+    "publishableScopes": [
+      {
+        "scope": [
+          "east",
+          "west"
+        ],
+        "nodes": [
+          "a1",
+          "a2",
+          "b1"
+        ],
+        "window": [
+          55100,
+          58100
+        ],
+        "targetReady": false,
+        "currentlyPublishable": false
+      },
+      {
+        "scope": [
+          "west"
+        ],
+        "nodes": [
+          "b1"
+        ],
+        "window": [
+          55100,
+          58100
+        ],
+        "targetReady": null,
+        "currentlyPublishable": true
+      }
+    ],
+    "committedStartMs": 55200,
+    "canReturnToPrevious": true,
+    "findings": [
+      {
+        "code": "ROUTE_INFEASIBLE",
+        "detail": "rB→a2 需 10474ms（1990B@190B/s），最早 49258 开始将在 59732 结束，超出窗口 56000；窗口剩余额定容量约 3021B"
+      },
+      {
+        "code": "USE_APPROVED_SMALLER_SCOPE",
+        "detail": "提议路由本轮赶不上目标 a2；可按事先认可范围 west 于 55200ms 发布"
+      }
+    ],
+    "readiness": {
+      "node": "a2",
+      "program": "night-2",
+      "slot": 2,
+      "boot": 5,
+      "currentBoot": 5,
+      "bootMatchesCurrent": true,
+      "persistent": false,
+      "parts": [
+        {
+          "name": "intro",
+          "slot": 2,
+          "boot": 5,
+          "status": "absent",
+          "complete": false,
+          "verified": false,
+          "persistent": false,
+          "ranges": [],
+          "endpoint": null,
+          "digest": null,
+          "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "size": 1740,
+          "evidenceCount": 4,
+          "evidence": [
+            {
+              "kind": "store-report",
+              "arrival": 11,
+              "boot": 3,
+              "persistent": false
+            },
+            {
+              "kind": "store-report",
+              "arrival": 18,
+              "boot": 3,
+              "persistent": false
+            },
+            {
+              "source": "range-get-readback",
+              "boot": 4,
+              "detail": null,
+              "atMs": 28900
+            },
+            {
+              "source": "range-get-readback",
+              "boot": 5,
+              "detail": null,
+              "atMs": 30000
+            }
+          ],
+          "observedDigest": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "catalogSha": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "digestMatches": true,
+          "inCurrentBoot": true,
+          "ready": false,
+          "reused": false,
+          "reusedFrom": null
+        },
+        {
+          "name": "path",
+          "slot": 2,
+          "boot": 5,
+          "status": "absent",
+          "complete": false,
+          "verified": false,
+          "persistent": false,
+          "ranges": [],
+          "endpoint": null,
+          "digest": null,
+          "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "size": 1990,
+          "evidenceCount": 3,
+          "evidence": [
+            {
+              "kind": "store-report",
+              "arrival": 18,
+              "boot": 3,
+              "persistent": false
+            },
+            {
+              "source": "range-get-readback",
+              "boot": 4,
+              "detail": null,
+              "atMs": 28900
+            },
+            {
+              "source": "range-get-readback",
+              "boot": 5,
+              "detail": null,
+              "atMs": 30000
+            }
+          ],
+          "observedDigest": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "catalogSha": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "digestMatches": true,
+          "inCurrentBoot": true,
+          "ready": false,
+          "reused": false,
+          "reusedFrom": null
+        }
+      ],
+      "readyParts": [],
+      "missingParts": [
+        "intro",
+        "path"
+      ],
+      "ready": false,
+      "hasAnyEvidence": true
+    },
+    "schedule": [
+      {
+        "id": "night-2-intro-h0-gateway-rB",
+        "key": "gateway→rB",
+        "startMs": 40100,
+        "endMs": 43594,
+        "bytes": 1740
+      },
+      {
+        "id": "night-2-intro-h1-rB-a2",
+        "key": "rB→a2",
+        "startMs": 40100,
+        "endMs": 49258,
+        "bytes": 1740
+      },
+      {
+        "id": "night-2-path-h0-gateway-rB",
+        "key": "gateway→rB",
+        "startMs": 43594,
+        "endMs": 47590,
+        "bytes": 1990
+      }
+    ],
+    "failures": [
+      {
+        "id": "night-2-path-h1-rB-a2",
+        "key": "rB→a2",
+        "bytes": 1990,
+        "durationMs": 10474,
+        "earliestStart": 49258,
+        "endMs": 59732,
+        "windowMs": [
+          28000,
+          56000
+        ],
+        "reason": "WINDOW_CAPACITY",
+        "detail": "rB→a2 需 10474ms（1990B@190B/s），最早 49258 开始将在 59732 结束，超出窗口 56000；窗口剩余额定容量约 3021B"
+      }
+    ]
+  },
+  "finalSnapshot": {
+    "nowMs": 69400,
+    "contract": {
+      "nodes": {
+        "gateway": {
+          "slots": 8
+        },
+        "rA": {
+          "slots": 2
+        },
+        "rB": {
+          "slots": 3
+        },
+        "a1": {
+          "slots": 3,
+          "format": "offset"
+        },
+        "a2": {
+          "slots": 2,
+          "format": "ranges"
+        },
+        "b1": {
+          "slots": 3,
+          "format": "ranges"
+        }
+      },
+      "edges": [
+        {
+          "from": "gateway",
+          "to": "rA",
+          "bytesPerSec": 262,
+          "windowMs": [
+            0,
+            45000
+          ]
+        },
+        {
+          "from": "gateway",
+          "to": "rB",
+          "bytesPerSec": 498,
+          "windowMs": [
+            0,
+            57000
+          ]
+        },
+        {
+          "from": "rA",
+          "to": "a1",
+          "bytesPerSec": 151,
+          "windowMs": [
+            3000,
+            54000
+          ]
+        },
+        {
+          "from": "rA",
+          "to": "a2",
+          "bytesPerSec": 167,
+          "windowMs": [
+            3000,
+            54000
+          ]
+        },
+        {
+          "from": "rB",
+          "to": "a2",
+          "bytesPerSec": 190,
+          "windowMs": [
+            28000,
+            56000
+          ]
+        },
+        {
+          "from": "rB",
+          "to": "b1",
+          "bytesPerSec": 198,
+          "windowMs": [
+            1000,
+            62000
+          ]
+        }
+      ],
+      "sections": {
+        "east": [
+          "a1",
+          "a2"
+        ],
+        "west": [
+          "b1"
+        ]
+      },
+      "syncToleranceMs": 140,
+      "sharedTransmitters": [
+        [
+          "rB→a2",
+          "rB→b1"
+        ]
+      ],
+      "clockDriftPpm": {
+        "a1": 50,
+        "a2": 22,
+        "b1": 22
+      },
+      "packages": {
+        "guide-1": {
+          "intro": 980,
+          "path": 1240
+        },
+        "night-2": {
+          "intro": 1740,
+          "path": 1990
+        },
+        "night-3": {
+          "intro": 2300,
+          "path": 2410
+        }
+      },
+      "reserveBatteryPercent": 12,
+      "types": [
+        "store",
+        "service",
+        "play",
+        "cue",
+        "edge",
+        "sync"
+      ]
+    },
+    "catalog": {
+      "programs": [
+        {
+          "id": "guide-1",
+          "basedOn": null,
+          "revision": false,
+          "changed": [],
+          "parts": [
+            {
+              "name": "intro",
+              "size": 980,
+              "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e"
+            },
+            {
+              "name": "path",
+              "size": 1240,
+              "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123"
+            }
+          ]
+        },
+        {
+          "id": "night-2",
+          "basedOn": null,
+          "revision": false,
+          "changed": [],
+          "parts": [
+            {
+              "name": "intro",
+              "size": 1740,
+              "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac"
+            },
+            {
+              "name": "path",
+              "size": 1990,
+              "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88"
+            }
+          ]
+        },
+        {
+          "id": "night-3",
+          "basedOn": null,
+          "revision": false,
+          "changed": [],
+          "parts": [
+            {
+              "name": "intro",
+              "size": 2300,
+              "sha256": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a"
+            },
+            {
+              "name": "path",
+              "size": 2410,
+              "sha256": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa"
+            }
+          ]
+        }
+      ]
+    },
+    "clockAnchors": {
+      "a1#4": [
+        {
+          "localMs": 1089,
+          "siteMs": 8100,
+          "toleranceMs": 24,
+          "seq": 8
+        }
+      ],
+      "a2#4": [
+        {
+          "localMs": 510,
+          "siteMs": 28900,
+          "toleranceMs": 46,
+          "seq": 17
+        }
+      ],
+      "b1#4": [
+        {
+          "localMs": 12000,
+          "siteMs": 40000,
+          "toleranceMs": 30,
+          "seq": 22
+        }
+      ],
+      "a2#5": [
+        {
+          "localMs": 500,
+          "siteMs": 55100,
+          "toleranceMs": 40,
+          "seq": 23
+        }
+      ]
+    },
+    "ledger": {
+      "nowMs": 69400,
+      "fragmentTree": {
+        "a1": {
+          "1": {
+            "guide-1": {
+              "boot": 4,
+              "persistent": true,
+              "storedMs": 0,
+              "parts": {
+                "intro": {
+                  "state": "verified",
+                  "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+                  "size": 980,
+                  "ranges": null,
+                  "digest": null,
+                  "endpoint": 980,
+                  "evidence": [
+                    {
+                      "source": "offset-write-reply",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 2220,
+                        "frames": 5,
+                        "localMs": 4,
+                        "imageStart": 0
+                      },
+                      "atMs": null
+                    },
+                    {
+                      "kind": "store-report",
+                      "arrival": 1,
+                      "boot": 4,
+                      "persistent": true
+                    },
+                    {
+                      "source": "offset-read-progress-verify",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 2220,
+                        "localMs": 55
+                      },
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "offset-read-progress-verify",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 2220,
+                        "localMs": 146
+                      },
+                      "atMs": 30000
+                    }
+                  ]
+                },
+                "path": {
+                  "state": "verified",
+                  "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+                  "size": 1240,
+                  "ranges": null,
+                  "digest": null,
+                  "endpoint": 2220,
+                  "evidence": [
+                    {
+                      "source": "offset-write-reply",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 2220,
+                        "frames": 5,
+                        "localMs": 4,
+                        "imageStart": 980
+                      },
+                      "atMs": null
+                    },
+                    {
+                      "kind": "store-report",
+                      "arrival": 1,
+                      "boot": 4,
+                      "persistent": true
+                    },
+                    {
+                      "source": "offset-read-progress-verify",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 2220,
+                        "localMs": 55
+                      },
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "offset-read-progress-verify",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 2220,
+                        "localMs": 146
+                      },
+                      "atMs": 30000
+                    }
+                  ]
+                }
+              },
+              "sources": [
+                {
+                  "arrival": 1,
+                  "boot": 4,
+                  "atMs": 0
+                }
+              ]
+            }
+          },
+          "2": {
+            "night-2": {
+              "boot": 4,
+              "persistent": true,
+              "storedMs": 5400,
+              "parts": {
+                "intro": {
+                  "state": "verified",
+                  "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                  "size": 1740,
+                  "ranges": null,
+                  "digest": null,
+                  "endpoint": 1740,
+                  "evidence": [
+                    {
+                      "source": "offset-write-reply",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 3730,
+                        "frames": 8,
+                        "localMs": 7,
+                        "imageStart": 0
+                      },
+                      "atMs": null
+                    },
+                    {
+                      "kind": "store-report",
+                      "arrival": 5,
+                      "boot": 4,
+                      "persistent": true
+                    },
+                    {
+                      "source": "offset-read-progress-verify",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 3730,
+                        "localMs": 56
+                      },
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "offset-read-progress-verify",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 3730,
+                        "localMs": 146
+                      },
+                      "atMs": 30000
+                    }
+                  ]
+                },
+                "path": {
+                  "state": "verified",
+                  "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                  "size": 1990,
+                  "ranges": null,
+                  "digest": null,
+                  "endpoint": 3730,
+                  "evidence": [
+                    {
+                      "source": "offset-write-reply",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 3730,
+                        "frames": 8,
+                        "localMs": 7,
+                        "imageStart": 1740
+                      },
+                      "atMs": null
+                    },
+                    {
+                      "kind": "store-report",
+                      "arrival": 5,
+                      "boot": 4,
+                      "persistent": true
+                    },
+                    {
+                      "source": "offset-read-progress-verify",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 3730,
+                        "localMs": 56
+                      },
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "offset-read-progress-verify",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 3730,
+                        "localMs": 146
+                      },
+                      "atMs": 30000
+                    }
+                  ]
+                }
+              },
+              "sources": [
+                {
+                  "arrival": 5,
+                  "boot": 4,
+                  "atMs": 5400
+                }
+              ]
+            }
+          },
+          "3": {
+            "night-3": {
+              "boot": 4,
+              "persistent": true,
+              "storedMs": 17600,
+              "parts": {
+                "intro": {
+                  "state": "verified",
+                  "sha256": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                  "size": 2300,
+                  "ranges": null,
+                  "digest": null,
+                  "endpoint": 2300,
+                  "evidence": [
+                    {
+                      "source": "offset-write-reply",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 4710,
+                        "frames": 10,
+                        "localMs": 10,
+                        "imageStart": 0
+                      },
+                      "atMs": null
+                    },
+                    {
+                      "kind": "store-report",
+                      "arrival": 6,
+                      "boot": 4,
+                      "persistent": true
+                    },
+                    {
+                      "source": "offset-read-progress-verify",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 4710,
+                        "localMs": 56
+                      },
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "offset-read-progress-verify",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 4710,
+                        "localMs": 146
+                      },
+                      "atMs": 30000
+                    }
+                  ]
+                },
+                "path": {
+                  "state": "verified",
+                  "sha256": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                  "size": 2410,
+                  "ranges": null,
+                  "digest": null,
+                  "endpoint": 4710,
+                  "evidence": [
+                    {
+                      "source": "offset-write-reply",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 4710,
+                        "frames": 10,
+                        "localMs": 10,
+                        "imageStart": 2300
+                      },
+                      "atMs": null
+                    },
+                    {
+                      "kind": "store-report",
+                      "arrival": 6,
+                      "boot": 4,
+                      "persistent": true
+                    },
+                    {
+                      "source": "offset-read-progress-verify",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 4710,
+                        "localMs": 56
+                      },
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "offset-read-progress-verify",
+                      "boot": 4,
+                      "detail": {
+                        "streamEndpoint": 4710,
+                        "localMs": 146
+                      },
+                      "atMs": 30000
+                    }
+                  ]
+                }
+              },
+              "sources": [
+                {
+                  "arrival": 6,
+                  "boot": 4,
+                  "atMs": 17600
+                }
+              ]
+            }
+          }
+        },
+        "a2": {
+          "1": {
+            "guide-1": {
+              "boot": 5,
+              "persistent": true,
+              "storedMs": null,
+              "parts": {
+                "intro": {
+                  "state": "verified",
+                  "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+                  "size": 980,
+                  "ranges": [
+                    [
+                      0,
+                      980
+                    ]
+                  ],
+                  "digest": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+                  "endpoint": null,
+                  "evidence": [
+                    {
+                      "source": "range-http-readback",
+                      "boot": 4,
+                      "detail": {
+                        "writes": 1
+                      },
+                      "atMs": null
+                    },
+                    {
+                      "kind": "store-report",
+                      "arrival": 2,
+                      "boot": 3,
+                      "persistent": true
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 5,
+                      "detail": null,
+                      "atMs": 30000
+                    }
+                  ]
+                },
+                "path": {
+                  "state": "verified",
+                  "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+                  "size": 1240,
+                  "ranges": [
+                    [
+                      0,
+                      1240
+                    ]
+                  ],
+                  "digest": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+                  "endpoint": null,
+                  "evidence": [
+                    {
+                      "source": "range-http-readback",
+                      "boot": 4,
+                      "detail": {
+                        "writes": 2
+                      },
+                      "atMs": null
+                    },
+                    {
+                      "kind": "store-report",
+                      "arrival": 2,
+                      "boot": 3,
+                      "persistent": true
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 5,
+                      "detail": null,
+                      "atMs": 30000
+                    }
+                  ]
+                }
+              },
+              "sources": [
+                {
+                  "arrival": 2,
+                  "boot": 3,
+                  "atMs": 0
+                }
+              ]
+            }
+          },
+          "2": {
+            "night-2": {
+              "boot": 5,
+              "persistent": false,
+              "storedMs": 23200,
+              "parts": {
+                "intro": {
+                  "state": "absent",
+                  "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                  "size": 1740,
+                  "ranges": [],
+                  "digest": null,
+                  "endpoint": null,
+                  "evidence": [
+                    {
+                      "kind": "store-report",
+                      "arrival": 11,
+                      "boot": 3,
+                      "persistent": false
+                    },
+                    {
+                      "kind": "store-report",
+                      "arrival": 18,
+                      "boot": 3,
+                      "persistent": false
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 5,
+                      "detail": null,
+                      "atMs": 30000
+                    }
+                  ]
+                },
+                "path": {
+                  "state": "absent",
+                  "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                  "size": 1990,
+                  "ranges": [],
+                  "digest": null,
+                  "endpoint": null,
+                  "evidence": [
+                    {
+                      "kind": "store-report",
+                      "arrival": 18,
+                      "boot": 3,
+                      "persistent": false
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 5,
+                      "detail": null,
+                      "atMs": 30000
+                    }
+                  ]
+                }
+              },
+              "sources": [
+                {
+                  "arrival": 11,
+                  "boot": 3,
+                  "atMs": 12000
+                },
+                {
+                  "arrival": 18,
+                  "boot": 3,
+                  "atMs": 23200
+                }
+              ]
+            },
+            "night-3": {
+              "boot": 5,
+              "persistent": true,
+              "storedMs": null,
+              "parts": {
+                "intro": {
+                  "state": "verified",
+                  "sha256": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                  "size": 2300,
+                  "ranges": [
+                    [
+                      0,
+                      2300
+                    ]
+                  ],
+                  "digest": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+                  "endpoint": null,
+                  "evidence": [
+                    {
+                      "source": "range-http-readback",
+                      "boot": 4,
+                      "detail": {
+                        "writes": 3
+                      },
+                      "atMs": 42200
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 5,
+                      "detail": null,
+                      "atMs": 30000
+                    }
+                  ]
+                },
+                "path": {
+                  "state": "verified",
+                  "sha256": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                  "size": 2410,
+                  "ranges": [
+                    [
+                      0,
+                      2410
+                    ]
+                  ],
+                  "digest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+                  "endpoint": null,
+                  "evidence": [
+                    {
+                      "source": "range-http-readback",
+                      "boot": 4,
+                      "detail": {
+                        "writes": 3
+                      },
+                      "atMs": 55000
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 5,
+                      "detail": null,
+                      "atMs": 30000
+                    }
+                  ]
+                }
+              },
+              "sources": []
+            }
+          }
+        },
+        "b1": {
+          "1": {
+            "guide-1": {
+              "boot": 4,
+              "persistent": true,
+              "storedMs": null,
+              "parts": {
+                "intro": {
+                  "state": "verified",
+                  "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+                  "size": 980,
+                  "ranges": [
+                    [
+                      0,
+                      980
+                    ]
+                  ],
+                  "digest": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+                  "endpoint": null,
+                  "evidence": [
+                    {
+                      "source": "range-http-readback",
+                      "boot": 4,
+                      "detail": {
+                        "writes": 1
+                      },
+                      "atMs": null
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 30000
+                    }
+                  ]
+                },
+                "path": {
+                  "state": "verified",
+                  "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+                  "size": 1240,
+                  "ranges": [
+                    [
+                      0,
+                      1240
+                    ]
+                  ],
+                  "digest": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+                  "endpoint": null,
+                  "evidence": [
+                    {
+                      "source": "range-http-readback",
+                      "boot": 4,
+                      "detail": {
+                        "writes": 2
+                      },
+                      "atMs": null
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 30000
+                    }
+                  ]
+                }
+              },
+              "sources": []
+            }
+          },
+          "2": {
+            "night-2": {
+              "boot": 4,
+              "persistent": true,
+              "storedMs": 18500,
+              "parts": {
+                "intro": {
+                  "state": "verified",
+                  "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                  "size": 1740,
+                  "ranges": [
+                    [
+                      0,
+                      1740
+                    ]
+                  ],
+                  "digest": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                  "endpoint": null,
+                  "evidence": [
+                    {
+                      "source": "range-http-readback",
+                      "boot": 4,
+                      "detail": {
+                        "writes": 2
+                      },
+                      "atMs": null
+                    },
+                    {
+                      "kind": "store-report",
+                      "arrival": 7,
+                      "boot": 4,
+                      "persistent": true
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 30000
+                    }
+                  ]
+                },
+                "path": {
+                  "state": "verified",
+                  "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                  "size": 1990,
+                  "ranges": [
+                    [
+                      0,
+                      1990
+                    ]
+                  ],
+                  "digest": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                  "endpoint": null,
+                  "evidence": [
+                    {
+                      "source": "range-http-readback",
+                      "boot": 4,
+                      "detail": {
+                        "writes": 2
+                      },
+                      "atMs": null
+                    },
+                    {
+                      "kind": "store-report",
+                      "arrival": 7,
+                      "boot": 4,
+                      "persistent": true
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 30000
+                    }
+                  ]
+                }
+              },
+              "sources": [
+                {
+                  "arrival": 7,
+                  "boot": 4,
+                  "atMs": 18500
+                }
+              ]
+            }
+          }
+        }
+      },
+      "counts": {
+        "reports": 39,
+        "outbound": 6,
+        "hopEvents": 10,
+        "writes": 53,
+        "decisions": 3,
+        "faults": 3,
+        "requests": 3
+      },
+      "boot": {
+        "a1": 4,
+        "a2": 5,
+        "b1": 4
+      },
+      "relay": {
+        "epoch": 2,
+        "now": 55000,
+        "disabled": [],
+        "cursor": 10
+      },
+      "edgeState": {
+        "rA→a2": {
+          "from": "rA",
+          "to": "a2",
+          "usable": false,
+          "atMs": 24000,
+          "seq": 13
+        },
+        "rB→a2": {
+          "from": "rB",
+          "to": "a2",
+          "usable": true,
+          "atMs": 42300,
+          "seq": 25
+        }
+      },
+      "requests": [
+        {
+          "atMs": 21200,
+          "program": "night-2",
+          "allowedSections": [
+            [
+              "east",
+              "west"
+            ],
+            [
+              "west"
+            ]
+          ],
+          "earliestMs": 55100,
+          "latestMs": 58100,
+          "lengthMs": 7600
+        },
+        {
+          "atMs": 21300,
+          "program": "night-3",
+          "allowedSections": [
+            [
+              "east"
+            ]
+          ],
+          "earliestMs": 56600,
+          "latestMs": 59600,
+          "lengthMs": 12100
+        },
+        {
+          "atMs": 40100,
+          "program": "night-2",
+          "proposedRoute": [
+            "gateway",
+            "rB",
+            "a2"
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "seq": 1,
+          "atMs": 21200,
+          "kind": "commitment-intake",
+          "request": {
+            "atMs": 21200,
+            "program": "night-2",
+            "allowedSections": [
+              [
+                "east",
+                "west"
+              ],
+              [
+                "west"
+              ]
+            ],
+            "earliestMs": 55100,
+            "latestMs": 58100,
+            "lengthMs": 7600
+          },
+          "status": "recorded"
+        },
+        {
+          "seq": 2,
+          "atMs": 21300,
+          "kind": "commitment-intake",
+          "request": {
+            "atMs": 21300,
+            "program": "night-3",
+            "allowedSections": [
+              [
+                "east"
+              ]
+            ],
+            "earliestMs": 56600,
+            "latestMs": 59600,
+            "lengthMs": 12100
+          },
+          "status": "recorded"
+        },
+        {
+          "seq": 3,
+          "atMs": 40100,
+          "kind": "route-request",
+          "request": {
+            "atMs": 40100,
+            "program": "night-2",
+            "proposedRoute": [
+              "gateway",
+              "rB",
+              "a2"
+            ]
+          },
+          "decision": {
+            "requestAtMs": 40100,
+            "program": "night-2",
+            "proposedRoute": [
+              "gateway",
+              "rB",
+              "a2"
+            ],
+            "targetNode": "a2",
+            "nowMs": 40100,
+            "accepted": false,
+            "publishableScopes": [
+              {
+                "scope": [
+                  "east",
+                  "west"
+                ],
+                "nodes": [
+                  "a1",
+                  "a2",
+                  "b1"
+                ],
+                "window": [
+                  55100,
+                  58100
+                ],
+                "targetReady": false,
+                "currentlyPublishable": false
+              },
+              {
+                "scope": [
+                  "west"
+                ],
+                "nodes": [
+                  "b1"
+                ],
+                "window": [
+                  55100,
+                  58100
+                ],
+                "targetReady": null,
+                "currentlyPublishable": true
+              }
+            ],
+            "committedStartMs": 55200,
+            "canReturnToPrevious": true,
+            "findings": [
+              {
+                "code": "ROUTE_INFEASIBLE",
+                "detail": "rB→a2 需 10474ms（1990B@190B/s），最早 49258 开始将在 59732 结束，超出窗口 56000；窗口剩余额定容量约 3021B"
+              },
+              {
+                "code": "USE_APPROVED_SMALLER_SCOPE",
+                "detail": "提议路由本轮赶不上目标 a2；可按事先认可范围 west 于 55200ms 发布"
+              }
+            ],
+            "readiness": {
+              "node": "a2",
+              "program": "night-2",
+              "slot": 2,
+              "boot": 5,
+              "currentBoot": 5,
+              "bootMatchesCurrent": true,
+              "persistent": false,
+              "parts": [
+                {
+                  "name": "intro",
+                  "slot": 2,
+                  "boot": 5,
+                  "status": "absent",
+                  "complete": false,
+                  "verified": false,
+                  "persistent": false,
+                  "ranges": [],
+                  "endpoint": null,
+                  "digest": null,
+                  "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                  "size": 1740,
+                  "evidenceCount": 4,
+                  "evidence": [
+                    {
+                      "kind": "store-report",
+                      "arrival": 11,
+                      "boot": 3,
+                      "persistent": false
+                    },
+                    {
+                      "kind": "store-report",
+                      "arrival": 18,
+                      "boot": 3,
+                      "persistent": false
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 5,
+                      "detail": null,
+                      "atMs": 30000
+                    }
+                  ],
+                  "observedDigest": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                  "catalogSha": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+                  "digestMatches": true,
+                  "inCurrentBoot": true,
+                  "ready": false,
+                  "reused": false,
+                  "reusedFrom": null
+                },
+                {
+                  "name": "path",
+                  "slot": 2,
+                  "boot": 5,
+                  "status": "absent",
+                  "complete": false,
+                  "verified": false,
+                  "persistent": false,
+                  "ranges": [],
+                  "endpoint": null,
+                  "digest": null,
+                  "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                  "size": 1990,
+                  "evidenceCount": 3,
+                  "evidence": [
+                    {
+                      "kind": "store-report",
+                      "arrival": 18,
+                      "boot": 3,
+                      "persistent": false
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 4,
+                      "detail": null,
+                      "atMs": 28900
+                    },
+                    {
+                      "source": "range-get-readback",
+                      "boot": 5,
+                      "detail": null,
+                      "atMs": 30000
+                    }
+                  ],
+                  "observedDigest": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                  "catalogSha": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+                  "digestMatches": true,
+                  "inCurrentBoot": true,
+                  "ready": false,
+                  "reused": false,
+                  "reusedFrom": null
+                }
+              ],
+              "readyParts": [],
+              "missingParts": [
+                "intro",
+                "path"
+              ],
+              "ready": false,
+              "hasAnyEvidence": true
+            },
+            "schedule": [
+              {
+                "id": "night-2-intro-h0-gateway-rB",
+                "key": "gateway→rB",
+                "startMs": 40100,
+                "endMs": 43594,
+                "bytes": 1740
+              },
+              {
+                "id": "night-2-intro-h1-rB-a2",
+                "key": "rB→a2",
+                "startMs": 40100,
+                "endMs": 49258,
+                "bytes": 1740
+              },
+              {
+                "id": "night-2-path-h0-gateway-rB",
+                "key": "gateway→rB",
+                "startMs": 43594,
+                "endMs": 47590,
+                "bytes": 1990
+              }
+            ],
+            "failures": [
+              {
+                "id": "night-2-path-h1-rB-a2",
+                "key": "rB→a2",
+                "bytes": 1990,
+                "durationMs": 10474,
+                "earliestStart": 49258,
+                "endMs": 59732,
+                "windowMs": [
+                  28000,
+                  56000
+                ],
+                "reason": "WINDOW_CAPACITY",
+                "detail": "rB→a2 需 10474ms（1990B@190B/s），最早 49258 开始将在 59732 结束，超出窗口 56000；窗口剩余额定容量约 3021B"
+              }
+            ]
+          }
+        }
+      ],
+      "faults": [
+        {
+          "seq": 1,
+          "atMs": 42200,
+          "kind": "relay-link-drop",
+          "key": "rB→a2",
+          "burst": "night-3-path-h1-rB-a2"
+        },
+        {
+          "seq": 2,
+          "atMs": 55100,
+          "kind": "lamp-power-loss",
+          "node": "a2",
+          "fromBoot": 4,
+          "toBoot": 5
+        },
+        {
+          "seq": 3,
+          "atMs": 55150,
+          "kind": "relay-restart"
+        }
+      ],
+      "cues": [
+        {
+          "node": "b1",
+          "program": "guide-1",
+          "state": "armed",
+          "boot": 4,
+          "scheduledMs": 69600,
+          "latestEndMs": 34900,
+          "slot": null,
+          "commandState": "start-sent",
+          "history": [
+            {
+              "arrival": 12,
+              "node": "b1",
+              "boot": 4,
+              "program": "guide-1",
+              "scheduledMs": 24000,
+              "latestEndMs": 34900,
+              "status": "armed"
+            },
+            {
+              "arrival": 21,
+              "node": "b1",
+              "boot": 4,
+              "program": "guide-1",
+              "scheduledMs": 24000,
+              "latestEndMs": 34900,
+              "status": "ended"
+            },
+            {
+              "arrival": 37,
+              "node": "b1",
+              "boot": 4,
+              "program": "guide-1",
+              "scheduledMs": 69600,
+              "status": "armed"
+            }
+          ]
+        },
+        {
+          "node": "b1",
+          "program": "night-2",
+          "state": "ended",
+          "boot": 4,
+          "scheduledMs": 55200,
+          "latestEndMs": 62800,
+          "commandState": "start-sent",
+          "history": [
+            {
+              "arrival": 26,
+              "node": "b1",
+              "boot": 4,
+              "program": "night-2",
+              "scheduledMs": 55200,
+              "latestEndMs": 62800,
+              "status": "armed"
+            },
+            {
+              "arrival": 32,
+              "node": "b1",
+              "boot": 4,
+              "program": "night-2",
+              "scheduledMs": 55200,
+              "latestEndMs": 62800,
+              "status": "ended"
+            }
+          ]
+        },
+        {
+          "node": "a1",
+          "program": "night-3",
+          "state": "ended",
+          "boot": 4,
+          "scheduledMs": 57000,
+          "latestEndMs": 69100,
+          "commandState": "start-sent",
+          "history": [
+            {
+              "arrival": 28,
+              "node": "a1",
+              "boot": 4,
+              "program": "night-3",
+              "scheduledMs": 57000,
+              "latestEndMs": 69100,
+              "status": "armed"
+            },
+            {
+              "arrival": 33,
+              "node": "a1",
+              "boot": 4,
+              "program": "night-3",
+              "scheduledMs": 57000,
+              "latestEndMs": 69100,
+              "status": "ended"
+            }
+          ]
+        },
+        {
+          "node": "a2",
+          "program": "night-3",
+          "state": "ended",
+          "boot": 5,
+          "scheduledMs": 57000,
+          "latestEndMs": 69100,
+          "commandState": "start-sent",
+          "history": [
+            {
+              "arrival": 29,
+              "node": "a2",
+              "boot": 5,
+              "program": "night-3",
+              "scheduledMs": 57000,
+              "latestEndMs": 69100,
+              "status": "armed"
+            },
+            {
+              "arrival": 34,
+              "node": "a2",
+              "boot": 5,
+              "program": "night-3",
+              "scheduledMs": 57000,
+              "latestEndMs": 69100,
+              "status": "ended"
+            }
+          ]
+        },
+        {
+          "node": "a1",
+          "program": "guide-1",
+          "state": "armed",
+          "boot": 4,
+          "scheduledMs": 69600,
+          "commandState": "start-sent",
+          "history": [
+            {
+              "arrival": 35,
+              "node": "a1",
+              "boot": 4,
+              "program": "guide-1",
+              "scheduledMs": 69600,
+              "status": "armed"
+            }
+          ]
+        },
+        {
+          "node": "a2",
+          "program": "guide-1",
+          "state": "armed",
+          "boot": 5,
+          "scheduledMs": 69600,
+          "commandState": "start-sent",
+          "history": [
+            {
+              "arrival": 36,
+              "node": "a2",
+              "boot": 5,
+              "program": "guide-1",
+              "scheduledMs": 69600,
+              "status": "armed"
+            }
+          ]
+        }
+      ],
+      "plays": [
+        {
+          "arrival": 3,
+          "node": "a1",
+          "boot": 4,
+          "program": "guide-1",
+          "sinceMs": 0
+        },
+        {
+          "arrival": 4,
+          "node": "a2",
+          "boot": 3,
+          "program": "guide-1",
+          "sinceMs": 0
+        },
+        {
+          "arrival": 19,
+          "node": "a2",
+          "boot": 4,
+          "program": "guide-1",
+          "sinceMs": 28900
+        },
+        {
+          "arrival": 27,
+          "node": "b1",
+          "boot": 4,
+          "program": "night-2",
+          "sinceMs": 27230
+        },
+        {
+          "arrival": 30,
+          "node": "a1",
+          "boot": 4,
+          "program": "night-3",
+          "sinceMs": 49999
+        },
+        {
+          "arrival": 31,
+          "node": "a2",
+          "boot": 5,
+          "program": "night-3",
+          "sinceMs": 2390
+        },
+        {
+          "arrival": 38,
+          "node": "a1",
+          "boot": 4,
+          "program": "guide-1",
+          "sinceMs": 62594
+        },
+        {
+          "arrival": 39,
+          "node": "a2",
+          "boot": 5,
+          "program": "guide-1",
+          "sinceMs": 15000
+        },
+        {
+          "arrival": 40,
+          "node": "b1",
+          "boot": 4,
+          "program": "guide-1",
+          "sinceMs": 41600
+        }
+      ],
+      "hopEvents": [
+        {
+          "loggedAt": 1,
+          "seq": 1,
+          "id": "night-3-intro-h0-gateway-rB",
+          "key": "gateway→rB",
+          "offset": 0,
+          "bytes": 2300,
+          "digest": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+          "originEpoch": 1,
+          "status": "accepted",
+          "time": 30000
+        },
+        {
+          "loggedAt": 2,
+          "seq": 2,
+          "id": "night-3-intro-h1-rB-a2",
+          "key": "rB→a2",
+          "offset": 0,
+          "bytes": 2300,
+          "digest": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+          "originEpoch": 1,
+          "status": "accepted",
+          "time": 30000
+        },
+        {
+          "loggedAt": 3,
+          "seq": 3,
+          "id": "night-3-path-h0-gateway-rB",
+          "key": "gateway→rB",
+          "offset": 0,
+          "bytes": 2410,
+          "digest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "originEpoch": 1,
+          "status": "accepted",
+          "time": 30000
+        },
+        {
+          "loggedAt": 4,
+          "seq": 4,
+          "id": "night-3-path-h1-rB-a2",
+          "key": "rB→a2",
+          "offset": 0,
+          "bytes": 2410,
+          "digest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "originEpoch": 1,
+          "status": "accepted",
+          "time": 30000
+        },
+        {
+          "loggedAt": 5,
+          "seq": 5,
+          "id": "night-3-intro-h0-gateway-rB",
+          "key": "gateway→rB",
+          "offset": 0,
+          "bytes": 2300,
+          "digest": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+          "originEpoch": 1,
+          "status": "sent",
+          "time": 34619
+        },
+        {
+          "loggedAt": 6,
+          "seq": 6,
+          "id": "night-3-intro-h1-rB-a2",
+          "key": "rB→a2",
+          "offset": 0,
+          "bytes": 2300,
+          "digest": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+          "originEpoch": 1,
+          "status": "sent",
+          "time": 42106
+        },
+        {
+          "loggedAt": 7,
+          "seq": 7,
+          "id": "night-3-path-h0-gateway-rB",
+          "key": "gateway→rB",
+          "offset": 0,
+          "bytes": 2410,
+          "digest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "originEpoch": 1,
+          "status": "sent",
+          "time": 39459
+        },
+        {
+          "loggedAt": 8,
+          "seq": 8,
+          "id": "night-3-path-h1-rB-a2",
+          "key": "rB→a2",
+          "offset": 0,
+          "bytes": 2410,
+          "digest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "originEpoch": 1,
+          "status": "interrupted",
+          "time": 42200
+        },
+        {
+          "loggedAt": 9,
+          "seq": 9,
+          "id": "night-3-path-rB-a2-retry1",
+          "key": "rB→a2",
+          "offset": 0,
+          "bytes": 2410,
+          "digest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "originEpoch": 1,
+          "status": "accepted",
+          "time": 42200
+        },
+        {
+          "loggedAt": 10,
+          "seq": 10,
+          "id": "night-3-path-rB-a2-retry1",
+          "key": "rB→a2",
+          "offset": 0,
+          "bytes": 2410,
+          "digest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "originEpoch": 1,
+          "status": "sent",
+          "time": 54985
+        }
+      ],
+      "writes": [
+        {
+          "seq": 1,
+          "at": 1796547806469,
+          "node": "a1",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "size": 980,
+          "endpoint": 980,
+          "ranges": null,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "persistent": null,
+          "source": "offset-write-reply",
+          "atMs": null,
+          "detail": {
+            "streamEndpoint": 2220,
+            "frames": 5,
+            "localMs": 4,
+            "imageStart": 0
+          }
+        },
+        {
+          "seq": 2,
+          "at": 1796547806469,
+          "node": "a1",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "path",
+          "part": "path",
+          "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "size": 1240,
+          "endpoint": 2220,
+          "ranges": null,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "persistent": null,
+          "source": "offset-write-reply",
+          "atMs": null,
+          "detail": {
+            "streamEndpoint": 2220,
+            "frames": 5,
+            "localMs": 4,
+            "imageStart": 980
+          }
+        },
+        {
+          "seq": 3,
+          "at": 1796547806469,
+          "node": "a1",
+          "slot": 1,
+          "program": "guide-1",
+          "boot": 4,
+          "complete": true,
+          "state": "verified",
+          "source": "offset-write-stream",
+          "detail": {
+            "endpoint": 2220,
+            "imageBytes": 2220,
+            "frames": [
+              {
+                "request": 29085,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 504
+              },
+              {
+                "request": 29086,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 1008
+              },
+              {
+                "request": 29087,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 1512
+              },
+              {
+                "request": 29088,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 2016
+              },
+              {
+                "request": 29089,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 2220
+              }
+            ]
+          },
+          "atMs": null
+        },
+        {
+          "seq": 4,
+          "at": 1796547806471,
+          "node": "a1",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "size": 1740,
+          "endpoint": 1740,
+          "ranges": null,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "persistent": null,
+          "source": "offset-write-reply",
+          "atMs": null,
+          "detail": {
+            "streamEndpoint": 3730,
+            "frames": 8,
+            "localMs": 7,
+            "imageStart": 0
+          }
+        },
+        {
+          "seq": 5,
+          "at": 1796547806471,
+          "node": "a1",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "path",
+          "part": "path",
+          "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "size": 1990,
+          "endpoint": 3730,
+          "ranges": null,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "persistent": null,
+          "source": "offset-write-reply",
+          "atMs": null,
+          "detail": {
+            "streamEndpoint": 3730,
+            "frames": 8,
+            "localMs": 7,
+            "imageStart": 1740
+          }
+        },
+        {
+          "seq": 6,
+          "at": 1796547806471,
+          "node": "a1",
+          "slot": 2,
+          "program": "night-2",
+          "boot": 4,
+          "complete": true,
+          "state": "verified",
+          "source": "offset-write-stream",
+          "detail": {
+            "endpoint": 3730,
+            "imageBytes": 3730,
+            "frames": [
+              {
+                "request": 29091,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 504
+              },
+              {
+                "request": 29092,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 1008
+              },
+              {
+                "request": 29093,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 1512
+              },
+              {
+                "request": 29094,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 2016
+              },
+              {
+                "request": 29095,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 2520
+              },
+              {
+                "request": 29096,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 3024
+              },
+              {
+                "request": 29097,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 3528
+              },
+              {
+                "request": 29098,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 3730
+              }
+            ]
+          },
+          "atMs": null
+        },
+        {
+          "seq": 7,
+          "at": 1796547806474,
+          "node": "a1",
+          "slot": 3,
+          "program": "night-3",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+          "size": 2300,
+          "endpoint": 2300,
+          "ranges": null,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "persistent": null,
+          "source": "offset-write-reply",
+          "atMs": null,
+          "detail": {
+            "streamEndpoint": 4710,
+            "frames": 10,
+            "localMs": 10,
+            "imageStart": 0
+          }
+        },
+        {
+          "seq": 8,
+          "at": 1796547806474,
+          "node": "a1",
+          "slot": 3,
+          "program": "night-3",
+          "partName": "path",
+          "part": "path",
+          "sha256": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "size": 2410,
+          "endpoint": 4710,
+          "ranges": null,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "persistent": null,
+          "source": "offset-write-reply",
+          "atMs": null,
+          "detail": {
+            "streamEndpoint": 4710,
+            "frames": 10,
+            "localMs": 10,
+            "imageStart": 2300
+          }
+        },
+        {
+          "seq": 9,
+          "at": 1796547806474,
+          "node": "a1",
+          "slot": 3,
+          "program": "night-3",
+          "boot": 4,
+          "complete": true,
+          "state": "verified",
+          "source": "offset-write-stream",
+          "detail": {
+            "endpoint": 4710,
+            "imageBytes": 4710,
+            "frames": [
+              {
+                "request": 29100,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 504
+              },
+              {
+                "request": 29101,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 1008
+              },
+              {
+                "request": 29102,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 1512
+              },
+              {
+                "request": 29103,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 2016
+              },
+              {
+                "request": 29104,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 2520
+              },
+              {
+                "request": 29105,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 3024
+              },
+              {
+                "request": 29106,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 3528
+              },
+              {
+                "request": 29107,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 4032
+              },
+              {
+                "request": 29108,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 4536
+              },
+              {
+                "request": 29109,
+                "code": 128,
+                "boot": 4,
+                "endpoint": 4710
+              }
+            ]
+          },
+          "atMs": null
+        },
+        {
+          "seq": 10,
+          "at": 1796547806490,
+          "node": "a2",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "size": 980,
+          "ranges": [
+            [
+              0,
+              980
+            ]
+          ],
+          "digest": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-http-readback",
+          "atMs": null,
+          "detail": {
+            "writes": 1
+          }
+        },
+        {
+          "seq": 11,
+          "at": 1796547806494,
+          "node": "a2",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "path",
+          "part": "path",
+          "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "size": 1240,
+          "ranges": [
+            [
+              0,
+              1240
+            ]
+          ],
+          "digest": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-http-readback",
+          "atMs": null,
+          "detail": {
+            "writes": 2
+          }
+        },
+        {
+          "seq": 12,
+          "at": 1796547806496,
+          "node": "b1",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "size": 980,
+          "ranges": [
+            [
+              0,
+              980
+            ]
+          ],
+          "digest": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-http-readback",
+          "atMs": null,
+          "detail": {
+            "writes": 1
+          }
+        },
+        {
+          "seq": 13,
+          "at": 1796547806499,
+          "node": "b1",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "path",
+          "part": "path",
+          "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "size": 1240,
+          "ranges": [
+            [
+              0,
+              1240
+            ]
+          ],
+          "digest": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-http-readback",
+          "atMs": null,
+          "detail": {
+            "writes": 2
+          }
+        },
+        {
+          "seq": 14,
+          "at": 1796547806502,
+          "node": "b1",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "size": 1740,
+          "ranges": [
+            [
+              0,
+              1740
+            ]
+          ],
+          "digest": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-http-readback",
+          "atMs": null,
+          "detail": {
+            "writes": 2
+          }
+        },
+        {
+          "seq": 15,
+          "at": 1796547806504,
+          "node": "b1",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "path",
+          "part": "path",
+          "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "size": 1990,
+          "ranges": [
+            [
+              0,
+              1990
+            ]
+          ],
+          "digest": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-http-readback",
+          "atMs": null,
+          "detail": {
+            "writes": 2
+          }
+        },
+        {
+          "seq": 16,
+          "at": 1796547806517,
+          "node": "a1",
+          "slot": 1,
+          "program": "guide-1",
+          "boot": 4,
+          "endpoint": 2220,
+          "size": null,
+          "complete": false,
+          "state": "progress-read",
+          "source": "offset-read-progress",
+          "atMs": 28900,
+          "detail": {
+            "localMs": 55,
+            "resultCode": "0x80"
+          }
+        },
+        {
+          "seq": 17,
+          "at": 1796547806517,
+          "node": "a1",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "intro",
+          "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "size": 980,
+          "endpoint": 980,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "offset-read-progress-verify",
+          "atMs": 28900,
+          "detail": {
+            "streamEndpoint": 2220,
+            "localMs": 55
+          }
+        },
+        {
+          "seq": 18,
+          "at": 1796547806517,
+          "node": "a1",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "path",
+          "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "size": 1240,
+          "endpoint": 2220,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "offset-read-progress-verify",
+          "atMs": 28900,
+          "detail": {
+            "streamEndpoint": 2220,
+            "localMs": 55
+          }
+        },
+        {
+          "seq": 19,
+          "at": 1796547806518,
+          "node": "a1",
+          "slot": 2,
+          "program": "night-2",
+          "boot": 4,
+          "endpoint": 3730,
+          "size": null,
+          "complete": false,
+          "state": "progress-read",
+          "source": "offset-read-progress",
+          "atMs": 28900,
+          "detail": {
+            "localMs": 56,
+            "resultCode": "0x80"
+          }
+        },
+        {
+          "seq": 20,
+          "at": 1796547806518,
+          "node": "a1",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "intro",
+          "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "size": 1740,
+          "endpoint": 1740,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "offset-read-progress-verify",
+          "atMs": 28900,
+          "detail": {
+            "streamEndpoint": 3730,
+            "localMs": 56
+          }
+        },
+        {
+          "seq": 21,
+          "at": 1796547806518,
+          "node": "a1",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "path",
+          "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "size": 1990,
+          "endpoint": 3730,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "offset-read-progress-verify",
+          "atMs": 28900,
+          "detail": {
+            "streamEndpoint": 3730,
+            "localMs": 56
+          }
+        },
+        {
+          "seq": 22,
+          "at": 1796547806518,
+          "node": "a1",
+          "slot": 3,
+          "program": "night-3",
+          "boot": 4,
+          "endpoint": 4710,
+          "size": null,
+          "complete": false,
+          "state": "progress-read",
+          "source": "offset-read-progress",
+          "atMs": 28900,
+          "detail": {
+            "localMs": 56,
+            "resultCode": "0x80"
+          }
+        },
+        {
+          "seq": 23,
+          "at": 1796547806518,
+          "node": "a1",
+          "slot": 3,
+          "program": "night-3",
+          "partName": "intro",
+          "sha256": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+          "size": 2300,
+          "endpoint": 2300,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "offset-read-progress-verify",
+          "atMs": 28900,
+          "detail": {
+            "streamEndpoint": 4710,
+            "localMs": 56
+          }
+        },
+        {
+          "seq": 24,
+          "at": 1796547806518,
+          "node": "a1",
+          "slot": 3,
+          "program": "night-3",
+          "partName": "path",
+          "sha256": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "size": 2410,
+          "endpoint": 4710,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "offset-read-progress-verify",
+          "atMs": 28900,
+          "detail": {
+            "streamEndpoint": 4710,
+            "localMs": 56
+          }
+        },
+        {
+          "seq": 25,
+          "at": 1796547806519,
+          "node": "a2",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "size": 980,
+          "ranges": [
+            [
+              0,
+              980
+            ]
+          ],
+          "digest": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-get-readback",
+          "atMs": 28900
+        },
+        {
+          "seq": 26,
+          "at": 1796547806519,
+          "node": "a2",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "path",
+          "part": "path",
+          "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "size": 1240,
+          "ranges": [
+            [
+              0,
+              1240
+            ]
+          ],
+          "digest": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-get-readback",
+          "atMs": 28900
+        },
+        {
+          "seq": 27,
+          "at": 1796547806520,
+          "node": "a2",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "size": 1740,
+          "ranges": [],
+          "digest": null,
+          "persistent": false,
+          "complete": false,
+          "state": "absent",
+          "boot": 4,
+          "source": "range-get-readback",
+          "atMs": 28900
+        },
+        {
+          "seq": 28,
+          "at": 1796547806520,
+          "node": "a2",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "path",
+          "part": "path",
+          "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "size": 1990,
+          "ranges": [],
+          "digest": null,
+          "persistent": false,
+          "complete": false,
+          "state": "absent",
+          "boot": 4,
+          "source": "range-get-readback",
+          "atMs": 28900
+        },
+        {
+          "seq": 29,
+          "at": 1796547806521,
+          "node": "b1",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "size": 980,
+          "ranges": [
+            [
+              0,
+              980
+            ]
+          ],
+          "digest": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-get-readback",
+          "atMs": 28900
+        },
+        {
+          "seq": 30,
+          "at": 1796547806521,
+          "node": "b1",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "path",
+          "part": "path",
+          "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "size": 1240,
+          "ranges": [
+            [
+              0,
+              1240
+            ]
+          ],
+          "digest": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-get-readback",
+          "atMs": 28900
+        },
+        {
+          "seq": 31,
+          "at": 1796547806522,
+          "node": "b1",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "size": 1740,
+          "ranges": [
+            [
+              0,
+              1740
+            ]
+          ],
+          "digest": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-get-readback",
+          "atMs": 28900
+        },
+        {
+          "seq": 32,
+          "at": 1796547806522,
+          "node": "b1",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "path",
+          "part": "path",
+          "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "size": 1990,
+          "ranges": [
+            [
+              0,
+              1990
+            ]
+          ],
+          "digest": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-get-readback",
+          "atMs": 28900
+        },
+        {
+          "seq": 33,
+          "at": 1796547806552,
+          "node": "a2",
+          "slot": 2,
+          "program": "night-3",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+          "size": 2300,
+          "ranges": [
+            [
+              0,
+              2300
+            ]
+          ],
+          "digest": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-http-readback",
+          "atMs": 42200,
+          "detail": {
+            "writes": 3
+          }
+        },
+        {
+          "seq": 34,
+          "at": 1796547806576,
+          "node": "a2",
+          "slot": 2,
+          "program": "night-3",
+          "partName": "path",
+          "part": "path",
+          "sha256": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "size": 2410,
+          "ranges": [
+            [
+              0,
+              2410
+            ]
+          ],
+          "digest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-http-readback",
+          "atMs": 55000,
+          "detail": {
+            "writes": 3
+          }
+        },
+        {
+          "seq": 35,
+          "at": 1796547806608,
+          "node": "a1",
+          "slot": 1,
+          "program": "guide-1",
+          "boot": 4,
+          "endpoint": 2220,
+          "size": null,
+          "complete": false,
+          "state": "progress-read",
+          "source": "offset-read-progress",
+          "atMs": 30000,
+          "detail": {
+            "localMs": 146,
+            "resultCode": "0x80"
+          }
+        },
+        {
+          "seq": 36,
+          "at": 1796547806608,
+          "node": "a1",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "intro",
+          "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "size": 980,
+          "endpoint": 980,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "offset-read-progress-verify",
+          "atMs": 30000,
+          "detail": {
+            "streamEndpoint": 2220,
+            "localMs": 146
+          }
+        },
+        {
+          "seq": 37,
+          "at": 1796547806608,
+          "node": "a1",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "path",
+          "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "size": 1240,
+          "endpoint": 2220,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "offset-read-progress-verify",
+          "atMs": 30000,
+          "detail": {
+            "streamEndpoint": 2220,
+            "localMs": 146
+          }
+        },
+        {
+          "seq": 38,
+          "at": 1796547806608,
+          "node": "a1",
+          "slot": 2,
+          "program": "night-2",
+          "boot": 4,
+          "endpoint": 3730,
+          "size": null,
+          "complete": false,
+          "state": "progress-read",
+          "source": "offset-read-progress",
+          "atMs": 30000,
+          "detail": {
+            "localMs": 146,
+            "resultCode": "0x80"
+          }
+        },
+        {
+          "seq": 39,
+          "at": 1796547806608,
+          "node": "a1",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "intro",
+          "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "size": 1740,
+          "endpoint": 1740,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "offset-read-progress-verify",
+          "atMs": 30000,
+          "detail": {
+            "streamEndpoint": 3730,
+            "localMs": 146
+          }
+        },
+        {
+          "seq": 40,
+          "at": 1796547806608,
+          "node": "a1",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "path",
+          "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "size": 1990,
+          "endpoint": 3730,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "offset-read-progress-verify",
+          "atMs": 30000,
+          "detail": {
+            "streamEndpoint": 3730,
+            "localMs": 146
+          }
+        },
+        {
+          "seq": 41,
+          "at": 1796547806608,
+          "node": "a1",
+          "slot": 3,
+          "program": "night-3",
+          "boot": 4,
+          "endpoint": 4710,
+          "size": null,
+          "complete": false,
+          "state": "progress-read",
+          "source": "offset-read-progress",
+          "atMs": 30000,
+          "detail": {
+            "localMs": 146,
+            "resultCode": "0x80"
+          }
+        },
+        {
+          "seq": 42,
+          "at": 1796547806608,
+          "node": "a1",
+          "slot": 3,
+          "program": "night-3",
+          "partName": "intro",
+          "sha256": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+          "size": 2300,
+          "endpoint": 2300,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "offset-read-progress-verify",
+          "atMs": 30000,
+          "detail": {
+            "streamEndpoint": 4710,
+            "localMs": 146
+          }
+        },
+        {
+          "seq": 43,
+          "at": 1796547806608,
+          "node": "a1",
+          "slot": 3,
+          "program": "night-3",
+          "partName": "path",
+          "sha256": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "size": 2410,
+          "endpoint": 4710,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "offset-read-progress-verify",
+          "atMs": 30000,
+          "detail": {
+            "streamEndpoint": 4710,
+            "localMs": 146
+          }
+        },
+        {
+          "seq": 44,
+          "at": 1796547806609,
+          "node": "a2",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "size": 980,
+          "ranges": [
+            [
+              0,
+              980
+            ]
+          ],
+          "digest": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 5,
+          "source": "range-get-readback",
+          "atMs": 30000
+        },
+        {
+          "seq": 45,
+          "at": 1796547806609,
+          "node": "a2",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "path",
+          "part": "path",
+          "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "size": 1240,
+          "ranges": [
+            [
+              0,
+              1240
+            ]
+          ],
+          "digest": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 5,
+          "source": "range-get-readback",
+          "atMs": 30000
+        },
+        {
+          "seq": 46,
+          "at": 1796547806610,
+          "node": "a2",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "size": 1740,
+          "ranges": [],
+          "digest": null,
+          "persistent": false,
+          "complete": false,
+          "state": "absent",
+          "boot": 5,
+          "source": "range-get-readback",
+          "atMs": 30000
+        },
+        {
+          "seq": 47,
+          "at": 1796547806611,
+          "node": "a2",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "path",
+          "part": "path",
+          "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "size": 1990,
+          "ranges": [],
+          "digest": null,
+          "persistent": false,
+          "complete": false,
+          "state": "absent",
+          "boot": 5,
+          "source": "range-get-readback",
+          "atMs": 30000
+        },
+        {
+          "seq": 48,
+          "at": 1796547806611,
+          "node": "a2",
+          "slot": 2,
+          "program": "night-3",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+          "size": 2300,
+          "ranges": [
+            [
+              0,
+              2300
+            ]
+          ],
+          "digest": "6ec561388ff894b5bf8c86b6bd49f84646d8cdbad190b125d9c8a2c9ed805e0a",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 5,
+          "source": "range-get-readback",
+          "atMs": 30000
+        },
+        {
+          "seq": 49,
+          "at": 1796547806612,
+          "node": "a2",
+          "slot": 2,
+          "program": "night-3",
+          "partName": "path",
+          "part": "path",
+          "sha256": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "size": 2410,
+          "ranges": [
+            [
+              0,
+              2410
+            ]
+          ],
+          "digest": "e34680064db8e4f659340ad072a76a229a7b386c5b332f0edc90163d1b14a7aa",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 5,
+          "source": "range-get-readback",
+          "atMs": 30000
+        },
+        {
+          "seq": 50,
+          "at": 1796547806612,
+          "node": "b1",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "size": 980,
+          "ranges": [
+            [
+              0,
+              980
+            ]
+          ],
+          "digest": "97100e8e17fde5b6c1afe7948a06ac191b8abe05ba3da7371b1230e7b64a828e",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-get-readback",
+          "atMs": 30000
+        },
+        {
+          "seq": 51,
+          "at": 1796547806613,
+          "node": "b1",
+          "slot": 1,
+          "program": "guide-1",
+          "partName": "path",
+          "part": "path",
+          "sha256": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "size": 1240,
+          "ranges": [
+            [
+              0,
+              1240
+            ]
+          ],
+          "digest": "0c95c9772f1c76cace3918ea65d0ec143b93666518be9fbc9a19a52fffc2e123",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-get-readback",
+          "atMs": 30000
+        },
+        {
+          "seq": 52,
+          "at": 1796547806613,
+          "node": "b1",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "intro",
+          "part": "intro",
+          "sha256": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "size": 1740,
+          "ranges": [
+            [
+              0,
+              1740
+            ]
+          ],
+          "digest": "d1d9ae7d604ec343c3eaa4417afa91945180ad17c4a28e42e9204d85a2598fac",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-get-readback",
+          "atMs": 30000
+        },
+        {
+          "seq": 53,
+          "at": 1796547806613,
+          "node": "b1",
+          "slot": 2,
+          "program": "night-2",
+          "partName": "path",
+          "part": "path",
+          "sha256": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "size": 1990,
+          "ranges": [
+            [
+              0,
+              1990
+            ]
+          ],
+          "digest": "064c46d21bc37dd278764707250f04eb2b4b808b83f5a31347662b2b5db21b88",
+          "persistent": true,
+          "complete": true,
+          "state": "verified",
+          "boot": 4,
+          "source": "range-get-readback",
+          "atMs": 30000
+        }
+      ],
+      "reports": [
+        {
+          "arrival": 1,
+          "device": "a1",
+          "kind": "store",
+          "data": {
+            "node": "a1",
+            "boot": 4,
+            "slot": 1,
+            "program": "guide-1",
+            "parts": [
+              "intro",
+              "path"
+            ],
+            "storedMs": 0,
+            "persistent": true
+          }
+        },
+        {
+          "arrival": 2,
+          "device": "a2",
+          "kind": "store",
+          "data": {
+            "node": "a2",
+            "boot": 3,
+            "slot": 1,
+            "program": "guide-1",
+            "parts": [
+              "intro",
+              "path"
+            ],
+            "storedMs": 0,
+            "persistent": true
+          }
+        },
+        {
+          "arrival": 3,
+          "device": "a1",
+          "kind": "play",
+          "data": {
+            "node": "a1",
+            "boot": 4,
+            "program": "guide-1",
+            "sinceMs": 0
+          }
+        },
+        {
+          "arrival": 4,
+          "device": "a2",
+          "kind": "play",
+          "data": {
+            "node": "a2",
+            "boot": 3,
+            "program": "guide-1",
+            "sinceMs": 0
+          }
+        },
+        {
+          "arrival": 5,
+          "device": "a1",
+          "kind": "store",
+          "data": {
+            "node": "a1",
+            "boot": 4,
+            "slot": 2,
+            "program": "night-2",
+            "parts": [
+              "intro",
+              "path"
+            ],
+            "storedMs": 5400,
+            "persistent": true
+          }
+        },
+        {
+          "arrival": 6,
+          "device": "a1",
+          "kind": "store",
+          "data": {
+            "node": "a1",
+            "boot": 4,
+            "slot": 3,
+            "program": "night-3",
+            "parts": [
+              "intro",
+              "path"
+            ],
+            "storedMs": 17600,
+            "persistent": true
+          }
+        },
+        {
+          "arrival": 7,
+          "device": "b1",
+          "kind": "store",
+          "data": {
+            "node": "b1",
+            "boot": 4,
+            "slot": 2,
+            "program": "night-2",
+            "parts": [
+              "intro",
+              "path"
+            ],
+            "storedMs": 18500,
+            "persistent": true
+          }
+        },
+        {
+          "arrival": 8,
+          "device": "a1",
+          "kind": "sync",
+          "data": {
+            "node": "a1",
+            "boot": 4,
+            "localMs": 1089,
+            "siteMs": 8100,
+            "toleranceMs": 24
+          }
+        },
+        {
+          "arrival": 9,
+          "device": "rA",
+          "kind": "service",
+          "data": {
+            "node": "rA",
+            "battery": 13,
+            "awakeThroughMs": 27000,
+            "syncErrorMs": 100
+          }
+        },
+        {
+          "arrival": 10,
+          "device": "b1",
+          "kind": "service",
+          "data": {
+            "node": "b1",
+            "battery": 75,
+            "awakeThroughMs": 62000,
+            "syncErrorMs": 25
+          }
+        },
+        {
+          "arrival": 11,
+          "device": "a2",
+          "kind": "store",
+          "data": {
+            "node": "a2",
+            "boot": 3,
+            "slot": 2,
+            "program": "night-2",
+            "parts": [
+              "intro"
+            ],
+            "storedMs": 12000,
+            "persistent": false
+          }
+        },
+        {
+          "arrival": 12,
+          "device": "b1",
+          "kind": "cue",
+          "data": {
+            "node": "b1",
+            "boot": 4,
+            "program": "guide-1",
+            "scheduledMs": 24000,
+            "latestEndMs": 34900,
+            "status": "armed"
+          }
+        },
+        {
+          "arrival": 13,
+          "device": "rA",
+          "kind": "edge",
+          "data": {
+            "from": "rA",
+            "to": "a2",
+            "usable": false,
+            "atMs": 24000
+          }
+        },
+        {
+          "arrival": 14,
+          "device": "rA",
+          "kind": "service",
+          "data": {
+            "node": "rA",
+            "battery": 85,
+            "awakeThroughMs": 54000,
+            "syncErrorMs": 24,
+            "receivedMs": 24700
+          }
+        },
+        {
+          "arrival": 15,
+          "device": "rB",
+          "kind": "edge",
+          "data": {
+            "from": "rB",
+            "to": "a2",
+            "usable": true,
+            "atMs": 28000
+          }
+        },
+        {
+          "arrival": 16,
+          "device": "a2",
+          "kind": "service",
+          "data": {
+            "node": "a2",
+            "boot": 4,
+            "battery": 64,
+            "awakeThroughMs": 59000,
+            "syncErrorMs": 75
+          }
+        },
+        {
+          "arrival": 17,
+          "device": "a2",
+          "kind": "sync",
+          "data": {
+            "node": "a2",
+            "boot": 4,
+            "localMs": 510,
+            "siteMs": 28900,
+            "toleranceMs": 46
+          }
+        },
+        {
+          "arrival": 18,
+          "device": "a2",
+          "kind": "store",
+          "data": {
+            "node": "a2",
+            "boot": 3,
+            "slot": 2,
+            "program": "night-2",
+            "parts": [
+              "intro",
+              "path"
+            ],
+            "storedMs": 23200,
+            "persistent": false
+          }
+        },
+        {
+          "arrival": 19,
+          "device": "a2",
+          "kind": "play",
+          "data": {
+            "node": "a2",
+            "boot": 4,
+            "program": "guide-1",
+            "sinceMs": 28900
+          }
+        },
+        {
+          "arrival": 21,
+          "device": "b1",
+          "kind": "cue",
+          "data": {
+            "node": "b1",
+            "boot": 4,
+            "program": "guide-1",
+            "scheduledMs": 24000,
+            "latestEndMs": 34900,
+            "status": "ended"
+          }
+        },
+        {
+          "arrival": 22,
+          "device": "b1",
+          "kind": "sync",
+          "data": {
+            "node": "b1",
+            "boot": 4,
+            "localMs": 12000,
+            "siteMs": 40000,
+            "toleranceMs": 30
+          }
+        },
+        {
+          "arrival": 24,
+          "device": "rB",
+          "kind": "edge",
+          "data": {
+            "from": "rB",
+            "to": "a2",
+            "usable": false,
+            "atMs": 42200
+          }
+        },
+        {
+          "arrival": 25,
+          "device": "rB",
+          "kind": "edge",
+          "data": {
+            "from": "rB",
+            "to": "a2",
+            "usable": true,
+            "atMs": 42300
+          }
+        },
+        {
+          "arrival": 23,
+          "device": "a2",
+          "kind": "sync",
+          "data": {
+            "node": "a2",
+            "boot": 5,
+            "localMs": 500,
+            "siteMs": 55100,
+            "toleranceMs": 40
+          }
+        },
+        {
+          "arrival": 26,
+          "device": "b1",
+          "kind": "cue",
+          "data": {
+            "node": "b1",
+            "boot": 4,
+            "program": "night-2",
+            "scheduledMs": 55200,
+            "latestEndMs": 62800,
+            "status": "armed"
+          }
+        },
+        {
+          "arrival": 27,
+          "device": "b1",
+          "kind": "play",
+          "data": {
+            "node": "b1",
+            "boot": 4,
+            "program": "night-2",
+            "sinceMs": 27230
+          }
+        },
+        {
+          "arrival": 28,
+          "device": "a1",
+          "kind": "cue",
+          "data": {
+            "node": "a1",
+            "boot": 4,
+            "program": "night-3",
+            "scheduledMs": 57000,
+            "latestEndMs": 69100,
+            "status": "armed"
+          }
+        },
+        {
+          "arrival": 29,
+          "device": "a2",
+          "kind": "cue",
+          "data": {
+            "node": "a2",
+            "boot": 5,
+            "program": "night-3",
+            "scheduledMs": 57000,
+            "latestEndMs": 69100,
+            "status": "armed"
+          }
+        },
+        {
+          "arrival": 30,
+          "device": "a1",
+          "kind": "play",
+          "data": {
+            "node": "a1",
+            "boot": 4,
+            "program": "night-3",
+            "sinceMs": 49999
+          }
+        },
+        {
+          "arrival": 31,
+          "device": "a2",
+          "kind": "play",
+          "data": {
+            "node": "a2",
+            "boot": 5,
+            "program": "night-3",
+            "sinceMs": 2390
+          }
+        },
+        {
+          "arrival": 32,
+          "device": "b1",
+          "kind": "cue",
+          "data": {
+            "node": "b1",
+            "boot": 4,
+            "program": "night-2",
+            "scheduledMs": 55200,
+            "latestEndMs": 62800,
+            "status": "ended"
+          }
+        },
+        {
+          "arrival": 33,
+          "device": "a1",
+          "kind": "cue",
+          "data": {
+            "node": "a1",
+            "boot": 4,
+            "program": "night-3",
+            "scheduledMs": 57000,
+            "latestEndMs": 69100,
+            "status": "ended"
+          }
+        },
+        {
+          "arrival": 34,
+          "device": "a2",
+          "kind": "cue",
+          "data": {
+            "node": "a2",
+            "boot": 5,
+            "program": "night-3",
+            "scheduledMs": 57000,
+            "latestEndMs": 69100,
+            "status": "ended"
+          }
+        },
+        {
+          "arrival": 35,
+          "device": "a1",
+          "kind": "cue",
+          "data": {
+            "node": "a1",
+            "boot": 4,
+            "program": "guide-1",
+            "scheduledMs": 69600,
+            "status": "armed"
+          }
+        },
+        {
+          "arrival": 36,
+          "device": "a2",
+          "kind": "cue",
+          "data": {
+            "node": "a2",
+            "boot": 5,
+            "program": "guide-1",
+            "scheduledMs": 69600,
+            "status": "armed"
+          }
+        },
+        {
+          "arrival": 37,
+          "device": "b1",
+          "kind": "cue",
+          "data": {
+            "node": "b1",
+            "boot": 4,
+            "program": "guide-1",
+            "scheduledMs": 69600,
+            "status": "armed"
+          }
+        },
+        {
+          "arrival": 38,
+          "device": "a1",
+          "kind": "play",
+          "data": {
+            "node": "a1",
+            "boot": 4,
+            "program": "guide-1",
+            "sinceMs": 62594
+          }
+        },
+        {
+          "arrival": 39,
+          "device": "a2",
+          "kind": "play",
+          "data": {
+            "node": "a2",
+            "boot": 5,
+            "program": "guide-1",
+            "sinceMs": 15000
+          }
+        },
+        {
+          "arrival": 40,
+          "device": "b1",
+          "kind": "play",
+          "data": {
+            "node": "b1",
+            "boot": 4,
+            "program": "guide-1",
+            "sinceMs": 41600
+          }
+        }
+      ],
+      "connectionEvents": [
+        {
+          "seq": 1,
+          "at": 1796547806465,
+          "phase": "connect",
+          "port": 36411
+        }
+      ],
+      "clockMarks": [
+        {
+          "from": 0,
+          "to": 28900,
+          "reason": "capture 最新现场时刻（a2 sync/play 28900）"
+        },
+        {
+          "from": 28900,
+          "to": 30000,
+          "reason": "值班台开始编排今晚发布"
+        },
+        {
+          "from": 30000,
+          "to": 55000,
+          "reason": "临近 night-2 开播（值班台时钟）"
+        },
+        {
+          "from": 55000,
+          "to": 56800,
+          "reason": "临近 night-3 开播（east 组）"
+        },
+        {
+          "from": 56800,
+          "to": 63000,
+          "reason": "night-2 时长 7600ms 结束"
+        },
+        {
+          "from": 63000,
+          "to": 69200,
+          "reason": "night-3 时长 12100ms 结束"
+        },
+        {
+          "from": 69200,
+          "to": 69400,
+          "reason": "回到上一轮导向 guide-1"
+        }
+      ]
+    }
+  },
+  "error": null
+}
